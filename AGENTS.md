@@ -32,7 +32,7 @@ npm run build
 3. 如涉及主推位变更，更新 `src/data/promotions.ts`。
 ## 4. Git 自动推送规范（用户明确授权）
 
-- **远程仓库**：`https://github.com/woyao800gehaoyun-cmd/clash-tizi.cc.git`（分支：`main`）。
-- 每次完成代码或内容更新并通过 `npm run check` / `npm run build` 后，直接自动执行 `git add -A`、`git commit` 与 `git push origin main`（设置 `GIT_TERMINAL_PROMPT=0` 防止交互卡死），无需让用户手动推送。
+- **远程仓库**：`https://github.com/rayluna147-cmd/clash-tizi.cc.git`（分支：`main`）。
+- 每次完成代码或内容更新并通过 `npm run check` / `npm run build` 后，直接自动执行 `git add -A`、`git commit` 与非交互推送（设置 `GIT_TERMINAL_PROMPT=0`、`GCM_INTERACTIVE=never` 并使用 `-c credential.helper= -c credential.helper=store` 防止 Windows GCM 弹窗卡死），无需让用户手动推送。
 - 若因凭证或网络原因推送失败，立即如实回报错误并停止，绝不卡死等待。
 
