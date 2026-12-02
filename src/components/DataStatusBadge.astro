@@ -1,0 +1,14 @@
+---
+import { DATA_STATUS_META, type DataStatus } from '@data/brands/types';
+
+interface Props {
+  status: DataStatus;
+}
+
+const { status } = Astro.props;
+const meta = DATA_STATUS_META[status];
+---
+
+<span class={`badge ${meta.badgeClass}`} title={meta.description}>
+  {meta.label}
+</span>

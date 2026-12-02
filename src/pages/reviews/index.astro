@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import DataStatusBadge from '@components/DataStatusBadge.astro';
+import { getCollection } from 'astro:content';
+import { formatDateCN } from '@utils/seo';
+import { EDITORIAL_RANK_ORDER } from '@utils/ranking';
+
+const rawReviews = await getCollection('reviews', ({ data }) => !data.draft);
+const reviews = rawReviews.sort((a, b) => {
+  const ia = a.data.brandSlug ? EDITORIAL_RANK_ORDER.indexOf(a.data.brandSlug) : 999;
+  const ib = b.data.brandSlug ? EDITORIAL_RANK_ORDER.indexOf(b.data.brandSlug) : 999;
+  if (ia !== ib) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+  return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+});
+---
+
+<BaseLayout
+  title="Clash 机场深度评测：6 大品牌排名详解、优缺点与评测维度"
+  description="按综合推荐顺位（1 光年梯、2 极连云、3 快狸、4 速界、5 边缘节点、6 可信云）逐一拆解定价、每月流量、优惠码与适用人群，公开排名逻辑与避坑提醒。"
+>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb items={[{ name: '机场评测', url: '/reviews/' }]} />
+
+      <h1 style="margin:0 0 10px;font-size:clamp(1.7rem,2.8vw,2.3rem);">Clash 机场深度评测中心</h1>
+      <p class="section-desc" style="max-width:74ch;margin-bottom:26px;">
+        以下品牌评测严格按本站最新综合顺位排列（第 1 光年梯 → 第 2 极连云 → 第 3 快狸 → 第 4 速界 → 第 5 边缘节点 → 第 6 可信云），结合真实月付折前报价、每月流量、专属优惠码与适用人群逐一说透，不编造虚构测速数字。
+      </p>
+
+      <div class="grid-2">
+        {reviews.map((item) => {
+          const rankIdx = item.data.brandSlug ? EDITORIAL_RANK_ORDER.indexOf(item.data.brandSlug) : -1;
+          return (
+            <a href={`/reviews/${item.id}/`} class="card card-hover" style="color:var(--text-primary);display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div style="display:flex;gap:6px;align-items:center;">
+                  {rankIdx >= 0 && <span class="badge badge-blue">综合第 {rankIdx + 1} 名</span>}
+                  <span class="badge badge-neutral">{item.data.category}</span>
+                  <DataStatusBadge status={item.data.dataStatus} />
+                </div>
+                <span class="mono" style="font-size:0.8rem;color:var(--text-muted);">{formatDateCN(item.data.pubDate)}</span>
+              </div>
+              <h2 style="margin:0;font-size:1.15rem;line-height:1.38;">{item.data.title}</h2>
+              <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);flex:1;">{item.data.description}</p>
+              <span style="font-size:0.86rem;font-weight:700;color:var(--brand-primary);">阅读深度评测 →</span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

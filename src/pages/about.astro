@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout title="关于 Clash 梯子指南" description="了解 Clash 梯子指南（clash-tizi.cc）的建站初衷、六大核心数据体系与数据透明原则。">
+  <section class="section-sm">
+    <div class="container" style="max-width:860px;">
+      <Breadcrumb items={[{ name: '关于我们', url: '/about/' }]} />
+      <h1 style="margin:0 0 14px;">关于 {SITE.name}（{SITE.domain}）</h1>
+      <div class="prose">
+        <p><strong>{SITE.name}</strong> 是一个专注于中文 Clash 梯子选购决策、机场品牌数据库建设、套餐成本标准化对比与订阅兼容性科普的商业导航与知识平台。</p>
+        <h2>为什么建设这个网站？</h2>
+        <p>市面上大量机场推荐页面存在三大痛点：套餐价格长期过期、将高佣金推广包装成“客观第一”、混淆客户端/内核/协议概念。本站通过结构化品牌与套餐数据库、公开的评分维度以及严格的数据状态标签体系，为用户提供更清晰、可核验的决策参考。</p>
+        <h2>我们的核心原则</h2>
+        <ul>
+          <li><strong>不虚构资料</strong>：未核验的品牌价格、优惠码、注册链接与测速结论均如实标注「待补充核验」或「演示样本」。</li>
+          <li><strong>推广与编辑分离</strong>：所有商业合作位显式标注推广披露，并统一使用 <code>rel="nofollow sponsored noopener"</code>。</li>
+          <li><strong>理性风险提示</strong>：倡导新手优先月付试错、区分月重置与一次性流量周期、准备备用方案，绝不承诺“绝对稳定”或“永不跑路”。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

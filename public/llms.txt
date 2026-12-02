@@ -1,0 +1,23 @@
+# Clash 梯子指南 (clash-tizi.cc)
+
+> 中文 Clash 梯子推荐、机场品牌数据库、套餐价格排行榜、Clash 订阅兼容性资料与选购决策平台。
+
+## 核心栏目与规范入口
+
+- [首页](https://clash-tizi.cc/): Clash 梯子推荐总览、月付/年付/一次性榜单与工具入口
+- [梯子推荐中心](https://clash-tizi.cc/recommend/): 按场景筛选支持 Clash 的机场服务
+- [机场排行榜](https://clash-tizi.cc/ranking/): 综合、月付、年付、一次性/不限时、性价比与大流量榜单
+- [机场品牌数据库](https://clash-tizi.cc/brands/): 结构化品牌档案、套餐价格与数据状态说明
+- [机场深度评测](https://clash-tizi.cc/reviews/): 评测维度、线路结构与品牌优缺点分析
+- [套餐智能对比](https://clash-tizi.cc/compare/): 多品牌套餐对比、年度/月均/单位流量成本计算器与选购助手
+- [Clash 订阅兼容性中心](https://clash-tizi.cc/compatibility/): Clash、Mihomo 内核、Clash Verge Rev、FlClash 与协议兼容矩阵
+- [订阅格式与第三方导入](https://clash-tizi.cc/subscription/): Clash YAML、通用订阅与第三方客户端导入说明
+- [机场线路指南](https://clash-tizi.cc/network/): BGP、IEPL、IPLC、中转与直连线路技术科普
+- [选购指南](https://clash-tizi.cc/guide/): 新手选购、预算分配与套餐避坑指南
+- [知识百科](https://clash-tizi.cc/wiki/): 代理协议、节点、延迟与 DNS 基础知识
+- [编辑政策与评分标准](https://clash-tizi.cc/editorial-policy/): 排名方法论与数据核验标准
+- [推广披露](https://clash-tizi.cc/affiliate-disclosure/): 商业合作与联盟链接透明说明
+
+## 数据透明度说明
+
+本站严格区分「官方公开资料」「品牌提供资料」「独立测试资料」「演示样本数据」与「待核验资料」，未核验的价格与注册链接不作虚构展示。

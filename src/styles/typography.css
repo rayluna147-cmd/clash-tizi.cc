@@ -1,0 +1,94 @@
+/* Rich Prose Typography for Guides, Reviews, Wiki & Network Articles */
+.prose {
+  color: var(--text-primary);
+  font-size: 1.02rem;
+  line-height: 1.82;
+  max-width: 78ch;
+}
+
+.prose h2 {
+  margin-top: 2.2em;
+  margin-bottom: 0.7em;
+  font-size: 1.48rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.prose h3 {
+  margin-top: 1.7em;
+  margin-bottom: 0.55em;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.prose p {
+  margin-top: 0;
+  margin-bottom: 1.15em;
+  color: var(--text-primary);
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1.25em;
+  padding-left: 1.45em;
+}
+
+.prose li {
+  margin-bottom: 0.45em;
+}
+
+.prose blockquote {
+  margin: 1.4em 0;
+  padding: 14px 18px;
+  border-left: 4px solid var(--brand-primary);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-secondary);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.prose pre {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin: 1.4em 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.prose th {
+  background: var(--bg-subtle);
+  font-weight: 700;
+}

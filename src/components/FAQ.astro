@@ -1,0 +1,82 @@
+---
+import { getFaqSchema } from '@utils/schema';
+
+interface Props {
+  items: { q: string; a: string }[];
+  title?: string;
+  includeSchema?: boolean;
+}
+
+const { items, title = '常见问题（FAQ）', includeSchema = true } = Astro.props;
+const schema = includeSchema ? getFaqSchema(items) : null;
+---
+
+{items.length > 0 && (
+  <section class="faq-section" aria-label={title}>
+    <h2 class="faq-heading">{title}</h2>
+    <div class="faq-list">
+      {items.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>{item.q}</summary>
+          <div class="faq-answer">
+            <p>{item.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </section>
+)}
+
+<style>
+  .faq-section {
+    margin-top: 36px;
+  }
+  .faq-heading {
+    margin: 0 0 16px;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+  .faq-list {
+    display: grid;
+    gap: 10px;
+  }
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0 18px;
+  }
+  .faq-item summary {
+    padding: 15px 0;
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item summary::after {
+    content: '+';
+    font-size: 1.2rem;
+    color: var(--brand-primary);
+    flex-shrink: 0;
+  }
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+  .faq-answer {
+    padding: 0 0 16px;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    border-top: 1px solid var(--border-color);
+  }
+  .faq-answer p {
+    margin: 12px 0 0;
+  }
+</style>

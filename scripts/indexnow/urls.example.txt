@@ -1,0 +1,7 @@
+# 示例变更 URL 列表（请仅保留本次新增、更新或已删除的规范页面，勿重复批量提交未改动页面）
+https://clash-tizi.cc/
+https://clash-tizi.cc/recommend/
+https://clash-tizi.cc/ranking/
+https://clash-tizi.cc/brands/
+https://clash-tizi.cc/compare/
+https://clash-tizi.cc/compatibility/

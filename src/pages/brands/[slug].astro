@@ -1,0 +1,327 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import DataStatusBadge from '@components/DataStatusBadge.astro';
+import FAQ from '@components/FAQ.astro';
+import { BRANDS } from '@data/brands';
+import { getPlansByBrandId } from '@data/plans';
+import { DATA_STATUS_META } from '@data/brands/types';
+import { BILLING_CYCLE_LABELS, TRAFFIC_CYCLE_LABELS, calculatePlanMetrics, formatPrice, formatTraffic } from '@utils/pricing';
+import { computeOverallScore } from '@utils/ranking';
+import { getCollection, render } from 'astro:content';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const plans = getPlansByBrandId(brand.brandId);
+const overallScore = computeOverallScore(brand);
+const outboundUrl = brand.promotionUrl || brand.registrationUrl;
+const statusMeta = DATA_STATUS_META[brand.dataStatus];
+
+const allReviews = await getCollection('reviews', ({ data }) => !data.draft);
+const matchedReview = allReviews.find((r) => r.data.brandSlug === brand.slug);
+const renderedReview = matchedReview ? await render(matchedReview) : null;
+const ReviewContent = renderedReview?.Content;
+
+const brandFaqs = [
+  ...(matchedReview?.data.faqs ?? []),
+  {
+    q: `${brand.brandName}当前的套餐价格与数据来源是什么？`,
+    a: `当前档案状态为「${statusMeta.label}」（来源：${brand.sourceReference}，最近更新：${brand.updatedAt}）。${statusMeta.description}`,
+  },
+];
+---
+
+<BaseLayout
+  title={`${brand.brandName}机场资料、套餐价格、优惠码与完整深度评测`}
+  description={`${brand.brandName}（${brand.englishName}）品牌档案与深度评测：查看折前月价、每月流量、专属优惠码、Clash/Mihomo 客户端兼容性、排名原因分析及更新记录。`}
+>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb
+        items={[
+          { name: '品牌数据库', url: '/brands/' },
+          { name: brand.brandName, url: `/brands/${brand.slug}/` },
+        ]}
+      />
+
+      <!-- Brand Header Card -->
+      <div class="card brand-hero">
+        <div class="brand-hero-left">
+          <div class="brand-hero-logo" style={`background:${brand.accentColor}`}>
+            {brand.logoText}
+          </div>
+          <div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <DataStatusBadge status={brand.dataStatus} />
+              <span class="badge badge-cyan">{brand.routeCategory}</span>
+              {brand.promoTag && <span class="badge badge-blue">{brand.promoTag}</span>}
+            </div>
+            <h1 style="margin:0 0 6px;font-size:clamp(1.6rem,2.8vw,2.2rem);">
+              {brand.brandName} <small class="mono" style="font-size:0.95rem;color:var(--text-muted);font-weight:500;">{brand.englishName}</small>
+            </h1>
+            <p style="margin:0;color:var(--text-secondary);max-width:65ch;">{brand.introduction}</p>
+          </div>
+        </div>
+
+        <div class="brand-hero-right">
+          <div class="score-pill">
+            <span>综合参考分</span>
+            <strong class="mono">{overallScore > 0 ? overallScore : '待评'}</strong>
+          </div>
+          {outboundUrl ? (
+            <a href={outboundUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary">
+              前往官网注册 ↗
+            </a>
+          ) : (
+            <span class="btn btn-secondary" style="cursor:default;opacity:0.85;">
+              官方注册链接待核验
+            </span>
+          )}
+          {matchedReview && (
+            <a href="#full-review" class="btn btn-secondary btn-sm">阅读下方万字深度评测 ↓</a>
+          )}
+          <a href="/compare/" class="btn btn-outline btn-sm">加入套餐对比工具</a>
+        </div>
+      </div>
+
+      <!-- Data Status Notice -->
+      <div class="notice-box notice-amber" style="margin:18px 0 28px;">
+        <strong>资料性质说明（{statusMeta.label}）：</strong>{statusMeta.description} 来源：{brand.sourceReference}｜最后更新：{brand.updatedAt}。
+      </div>
+
+      <!-- Plans Table -->
+      <section id="plans" style="margin-bottom:34px;">
+        <h2 class="section-title" style="margin-bottom:14px;">{brand.brandName}套餐价格与流量成本</h2>
+        <div class="table-scroll-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>套餐名称</th>
+                <th>计费周期</th>
+                <th>折前价格</th>
+                <th>流量与周期</th>
+                <th>月均折算</th>
+                <th>每 100GB 成本</th>
+                <th>设备限制</th>
+                <th>优惠码</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plans.map((plan) => {
+                const m = calculatePlanMetrics(plan);
+                return (
+                  <tr>
+                    <td>
+                      <strong>{plan.planName}</strong>
+                      <div style="font-size:0.8rem;color:var(--text-muted);">{plan.planDescription}</div>
+                    </td>
+                    <td>{BILLING_CYCLE_LABELS[plan.billingCycle]}</td>
+                    <td class="mono" style="font-weight:700;">{formatPrice(plan.priceCny)}</td>
+                    <td class="mono">
+                      {formatTraffic(plan.trafficGb, plan.trafficCycle)}
+                      <div style="font-size:0.75rem;color:var(--text-muted);">{TRAFFIC_CYCLE_LABELS[plan.trafficCycle]}</div>
+                    </td>
+                    <td class="mono">{m.monthlyEquivalent !== null ? `¥${m.monthlyEquivalent}/月` : '一次性'}</td>
+                    <td class="mono" style="font-weight:700;color:var(--brand-primary);">
+                      {m.costPer100Gb !== null ? `¥${m.costPer100Gb}` : '待核验'}
+                    </td>
+                    <td>{plan.deviceLimit}</td>
+                    <td>
+                      {plan.couponCode ? (
+                        <button type="button" class="btn btn-secondary btn-sm copy-coupon" data-code={plan.couponCode}>
+                          复制 {plan.couponCode}
+                        </button>
+                      ) : (
+                        <span style="font-size:0.82rem;color:var(--text-muted);">暂无核验优惠码</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2-Column Technical Specs & Pros/Cons -->
+      <div class="grid-2" style="margin-bottom:28px;">
+        <div class="card">
+          <h2 style="margin:0 0 14px;font-size:1.2rem;">订阅兼容与线路参数</h2>
+          <dl class="spec-list">
+            <div><dt>运营信息</dt><dd>{brand.operationInfo}</dd></div>
+            <div><dt>线路架构</dt><dd>{brand.networkRoutes.join('、')}</dd></div>
+            <div><dt>支持协议</dt><dd class="mono">{brand.protocolSupport.join(' / ')}</dd></div>
+            <div><dt>订阅格式</dt><dd>{brand.clientCompatibility.subscriptionFormats.join('、')}</dd></div>
+            <div><dt>AI 兼容情况</dt><dd>{brand.aiCompatibility}</dd></div>
+            <div><dt>流媒体情况</dt><dd>{brand.streamingInfo}</dd></div>
+            <div><dt>测速说明</dt><dd>{brand.speedReportNote}</dd></div>
+          </dl>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 14px;font-size:1.2rem;">主要特点与注意事项</h2>
+          <h3 style="margin:0 0 8px;font-size:0.96rem;color:var(--brand-emerald);">✓ 档案优势 / 特点</h3>
+          <ul style="margin:0 0 18px;padding-left:1.2em;color:var(--text-secondary);font-size:0.92rem;">
+            {brand.advantages.map((item) => <li style="margin-bottom:6px;">{item}</li>)}
+          </ul>
+          <h3 style="margin:0 0 8px;font-size:0.96rem;color:var(--brand-amber);">! 局限与注意</h3>
+          <ul style="margin:0;padding-left:1.2em;color:var(--text-secondary);font-size:0.92rem;">
+            {brand.limitations.map((item) => <li style="margin-bottom:6px;">{item}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Full Embedded Deep Review -->
+      {matchedReview && ReviewContent && (
+        <section id="full-review" class="card full-review-section" style="margin-bottom:28px;">
+          <div class="review-section-head">
+            <div>
+              <span class="badge badge-blue" style="margin-bottom:8px;">完整深度评测全文</span>
+              <h2 style="margin:0;font-size:clamp(1.35rem,2.4vw,1.75rem);">{matchedReview.data.title}</h2>
+            </div>
+            <a href={`/reviews/${matchedReview.id}/`} class="btn btn-outline btn-sm">
+              在独立评测页阅读 ↗
+            </a>
+          </div>
+
+          {matchedReview.data.summaryBox && (
+            <div class="notice-box" style="margin:18px 0 24px;background:var(--brand-emerald-soft);border-color:rgba(16,185,129,0.28);">
+              <strong style="display:block;margin-bottom:6px;color:var(--text-primary);">{matchedReview.data.summaryBox.question}</strong>
+              <p style="margin:0 0 8px;color:var(--text-primary);">{matchedReview.data.summaryBox.directAnswer}</p>
+              <ul style="margin:0;padding-left:1.25em;color:var(--text-secondary);">
+                {matchedReview.data.summaryBox.keyTakeaways.map((k) => <li>{k}</li>)}
+              </ul>
+            </div>
+          )}
+
+          <div class="prose review-prose-wide">
+            <ReviewContent />
+          </div>
+        </section>
+      )}
+
+      <!-- Update Logs -->
+      <div class="card" style="margin-bottom:28px;">
+        <h2 style="margin:0 0 12px;font-size:1.15rem;">品牌资料更新记录</h2>
+        <ul style="margin:0;padding-left:1.2em;font-size:0.9rem;color:var(--text-secondary);">
+          {brand.updateLogs.map((log) => (
+            <li style="margin-bottom:6px;">
+              <strong class="mono">{log.date}</strong>：{log.summary} <span style="color:var(--text-muted);">（来源：{log.source}）</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <FAQ items={brandFaqs} title={`${brand.brandName}常见问题`} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brand-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brand-hero-left {
+    display: flex;
+    gap: 18px;
+    flex: 1;
+    min-width: 280px;
+  }
+  .brand-hero-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 190px;
+  }
+  .score-pill {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+  }
+  .score-pill span {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .score-pill strong {
+    font-size: 1.35rem;
+    color: var(--brand-primary);
+  }
+  .spec-list {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .spec-list div {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 10px;
+    font-size: 0.9rem;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+  .spec-list dt {
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .spec-list dd {
+    margin: 0;
+    color: var(--text-primary);
+  }
+  .full-review-section {
+    padding: 28px;
+  }
+  .review-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .review-prose-wide {
+    max-width: 88ch;
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('.copy-coupon').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.getAttribute('data-code');
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        const orig = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      } catch {
+        alert(`优惠码：${code}`);
+      }
+    });
+  });
+</script>

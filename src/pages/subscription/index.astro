@@ -1,0 +1,82 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import FAQ from '@components/FAQ.astro';
+
+const faqs = [
+  {
+    q: '为什么不建议选择只提供专用闭源客户端、不开放 Clash 订阅的机场？',
+    a: '不支持第三方订阅导入意味着你无法使用 Clash Verge Rev、FlClash 或软路由 OpenClash，无法自定义 AI/流媒体分流规则，且一旦专用客户端停更或出现安全隐患，用户缺乏替代方案。',
+  },
+  {
+    q: '订阅链接泄露了怎么办？',
+    a: '绝大多数正规机场面板都提供「重置订阅链接」按钮，点击后旧链接立即失效，再将新链接重新导入客户端即可。',
+  },
+];
+---
+
+<BaseLayout
+  title="Clash 订阅格式与第三方订阅导入指南"
+  description="全面解析 Clash YAML 订阅、Mihomo Meta 订阅、Base64 通用订阅与 Sing-box 订阅格式的区别，帮助用户判断机场的第三方客户端开放程度。"
+>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb items={[{ name: '订阅兼容', url: '/compatibility/' }, { name: '订阅格式指南', url: '/subscription/' }]} />
+
+      <h1 style="margin:0 0 12px;font-size:clamp(1.7rem,2.8vw,2.25rem);">Clash 订阅格式与第三方订阅指南</h1>
+      <p class="section-desc" style="max-width:74ch;margin-bottom:26px;">
+        订阅链接是连接机场节点与本地客户端的桥梁。理解不同订阅格式的差异，能帮你避开「买完后导入报错」或「被锁定在闭源客户端」的常见坑。
+      </p>
+
+      <div class="table-scroll-wrap" style="margin-bottom:30px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>订阅格式</th>
+              <th>文件结构</th>
+              <th>典型适配客户端</th>
+              <th>特点与注意事项</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Clash YAML（标准）</strong></td>
+              <td class="mono">YAML 文本（含 proxies / proxy-groups / rules）</td>
+              <td>Clash Verge Rev / FlClash / Stash</td>
+              <td>自带节点、策略组与分流规则，导入即可开箱使用。</td>
+            </tr>
+            <tr>
+              <td><strong>Mihomo / Meta 订阅</strong></td>
+              <td class="mono">增强版 Clash YAML</td>
+              <td>基于 Mihomo 内核的现代客户端</td>
+              <td>完整包含 VLESS-Reality、Hysteria2、TUIC 等新协议字段。</td>
+            </tr>
+            <tr>
+              <td><strong>Base64 通用订阅</strong></td>
+              <td class="mono">Base64 编码节点 URI 列表</td>
+              <td>v2rayN / Shadowrocket</td>
+              <td>仅含节点信息、不含规则；在 Clash 中使用通常需经订阅转换。</td>
+            </tr>
+            <tr>
+              <td><strong>Sing-box JSON</strong></td>
+              <td class="mono">JSON 配置结构</td>
+              <td>sing-box / Hiddify / SFI</td>
+              <td>新一代跨平台内核格式，部分前沿机场已原生提供。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-bottom:26px;">
+        <h2 style="margin:0 0 12px;font-size:1.16rem;">选购时必查的 3 个订阅开放指标</h2>
+        <ol style="margin:0;padding-left:1.25em;color:var(--text-secondary);font-size:0.94rem;">
+          <li style="margin-bottom:8px;"><strong>是否原生输出 Clash/Mihomo 订阅</strong>：避免依赖不明第三方在线转换网站，降低订阅密钥泄露风险。</li>
+          <li style="margin-bottom:8px;"><strong>是否支持流量头（Subscription-Userinfo）回传</strong>：支持后可在 Clash Verge Rev 卡片上直接查看已用流量与到期日期。</li>
+          <li><strong>是否允许自由重置订阅地址</strong>：保障账户安全，防止设备丢失或误分享导致流量被盗刷。</li>
+        </ol>
+      </div>
+
+      <FAQ items={faqs} />
+    </div>
+  </section>
+</BaseLayout>

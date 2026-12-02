@@ -1,0 +1,40 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { getCollection } from 'astro:content';
+import { formatDateCN } from '@utils/seo';
+
+const items = (await getCollection('guides', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout
+  title="Clash 机场选购指南：新手避坑、预算规划与套餐决策教程"
+  description="围绕真实选购决策痛点编写：从 Clash 梯子入门、月付 vs 年付风险权衡、不限时流量包策略到测速数据正确解读方法。"
+>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb items={[{ name: '选购指南', url: '/guide/' }]} />
+
+      <h1 style="margin:0 0 10px;font-size:clamp(1.7rem,2.8vw,2.3rem);">Clash 机场选购指南</h1>
+      <p class="section-desc" style="max-width:74ch;margin-bottom:26px;">
+        用结构化决策方法挑选机场服务，避免只看宣传语或单一测速截图就盲目年付。
+      </p>
+
+      <div class="grid-2">
+        {items.map((item) => (
+          <a href={`/guide/${item.id}/`} class="card card-hover" style="color:var(--text-primary);display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-blue">{item.data.category}</span>
+              <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">{formatDateCN(item.data.pubDate)}</span>
+            </div>
+            <h2 style="margin:0;font-size:1.15rem;line-height:1.38;">{item.data.title}</h2>
+            <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);flex:1;">{item.data.description}</p>
+            <span style="font-size:0.86rem;font-weight:700;color:var(--brand-primary);">阅读完整指南 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout title="联系我们与品牌资料提交" description="向 Clash 梯子指南提交品牌收录、套餐价格纠错、兼容性测试反馈或商务合作咨询。">
+  <section class="section-sm">
+    <div class="container" style="max-width:860px;">
+      <Breadcrumb items={[{ name: '联系与收录', url: '/contact/' }]} />
+      <h1 style="margin:0 0 14px;">联系我们与品牌资料纠错</h1>
+      <div class="card prose">
+        <p>如果您发现本站收录的机场套餐价格、流量周期、订阅兼容状态或线路资料已发生变动，或希望提交新品牌资料核验，请通过以下方式联系编辑部：</p>
+        <ul>
+          <li><strong>联系邮箱</strong>：<span class="mono">{SITE.contactEmail}</span></li>
+          <li><strong>提交建议包含信息</strong>：品牌名称、官方公开页面说明、套餐周期与流量细则、Clash/Mihomo 订阅支持情况及数据更新时间。</li>
+        </ul>
+        <p>注：所有品牌提交资料均会标注对应的数据来源状态（如「品牌提供资料」或「用户提交资料」），本站保留独立核验与拒绝收录高风险服务的权利。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

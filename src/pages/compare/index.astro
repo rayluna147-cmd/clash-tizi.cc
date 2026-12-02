@@ -1,0 +1,325 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import DataStatusBadge from '@components/DataStatusBadge.astro';
+import { BRANDS } from '@data/brands';
+import { PLANS } from '@data/plans';
+import { BILLING_CYCLE_LABELS, TRAFFIC_CYCLE_LABELS, calculatePlanMetrics, formatPrice, formatTraffic } from '@utils/pricing';
+
+const enrichedPlans = PLANS.map((p) => {
+  const brand = BRANDS.find((b) => b.brandId === p.brandId);
+  const metrics = calculatePlanMetrics(p);
+  return {
+    ...p,
+    brandName: brand?.brandName ?? p.brandSlug,
+    routeCategory: brand?.routeCategory ?? '待补充',
+    mihomo: brand?.clientCompatibility.mihomo ?? 'pending',
+    metrics,
+  };
+});
+---
+
+<BaseLayout
+  title="Clash 机场套餐智能对比、成本计算器与选购助手"
+  description="在线对比不同 Clash 机场的月付、年付与一次性流量包价格，自动计算年度花费、月均花费与每 100GB 单位流量成本，严格区分每月重置流量与一次性总流量。"
+>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb items={[{ name: '套餐对比与计算器', url: '/compare/' }]} />
+
+      <h1 style="margin:0 0 10px;font-size:clamp(1.7rem,2.8vw,2.3rem);">Clash 机场套餐智能对比与成本计算器</h1>
+      <p class="section-desc" style="max-width:76ch;margin-bottom:22px;">
+        支持按计费周期筛选、按价格或单位流量成本排序，并提供自定义套餐成本计算器与需求选购助手。所有演示样本数据均明确标注，不作为真实商家报价或稳定性保证。
+      </p>
+
+      <!-- Interactive Plan Cost Calculator & Selection Assistant -->
+      <div class="grid-2" style="margin-bottom:32px;">
+        <!-- Cost Calculator -->
+        <div class="card">
+          <span class="badge badge-blue" style="margin-bottom:8px;">工具 1：自定义套餐成本计算器</span>
+          <h2 style="margin:0 0 14px;font-size:1.2rem;">换算年度花费与每 100GB 真实单价</h2>
+
+          <div class="calc-grid">
+            <label>
+              <span>套餐标价（人民币 ¥）</span>
+              <input id="calc-price" type="number" min="1" step="1" value="36" />
+            </label>
+            <label>
+              <span>计费周期</span>
+              <select id="calc-cycle">
+                <option value="monthly">月付（1 个月）</option>
+                <option value="quarterly">季付（3 个月）</option>
+                <option value="yearly">年付（12 个月）</option>
+                <option value="lifetime">一次性 / 不限时</option>
+              </select>
+            </label>
+            <label>
+              <span>标注流量额度（GB）</span>
+              <input id="calc-traffic" type="number" min="1" step="10" value="200" />
+            </label>
+            <label>
+              <span>流量重置方式</span>
+              <select id="calc-tcycle">
+                <option value="monthly_reset">每月重置（例如 200GB/月）</option>
+                <option value="one_time_total">一次性总流量（用完即止）</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="calc-result" id="calc-output">
+            <div><span>月均折算</span><strong class="mono" id="res-monthly">¥36.00 / 月</strong></div>
+            <div><span>年度折算</span><strong class="mono" id="res-yearly">¥432.00 / 年</strong></div>
+            <div><span>每 100GB 成本</span><strong class="mono" id="res-per100">¥18.00</strong></div>
+          </div>
+          <p id="res-note" style="margin:10px 0 0;font-size:0.8rem;color:var(--text-muted);">
+            按周期内每月重置流量折算。请务必勿将「月重置流量」与「一次性总流量」直接等同比较。
+          </p>
+        </div>
+
+        <!-- Selection Assistant -->
+        <div class="card">
+          <span class="badge badge-emerald" style="margin-bottom:8px;">工具 2：场景选购助手</span>
+          <h2 style="margin:0 0 14px;font-size:1.2rem;">按预算与需求匹配候选套餐</h2>
+
+          <div class="calc-grid">
+            <label>
+              <span>月预算上限（¥）</span>
+              <select id="assist-budget">
+                <option value="999">不限预算</option>
+                <option value="20">20 元以内（低预算）</option>
+                <option value="40">40 元以内（主流档位）</option>
+                <option value="60">60 元以内（进阶/大流量）</option>
+              </select>
+            </label>
+            <label>
+              <span>偏好计费周期</span>
+              <select id="assist-cycle">
+                <option value="all">全部周期</option>
+                <option value="monthly">月付（推荐新手试错）</option>
+                <option value="yearly">年付</option>
+                <option value="lifetime">一次性 / 不限时</option>
+              </select>
+            </label>
+            <label>
+              <span>最低流量需求（GB）</span>
+              <select id="assist-traffic">
+                <option value="0">不限流量</option>
+                <option value="100">≥ 100 GB</option>
+                <option value="200">≥ 200 GB</option>
+                <option value="500">≥ 500 GB（大流量）</option>
+              </select>
+            </label>
+            <label>
+              <span>排序方式</span>
+              <select id="assist-sort">
+                <option value="per100">按每 100GB 成本从低到高</option>
+                <option value="price">按套餐总价从低到高</option>
+                <option value="traffic">按流量额度从高到低</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="notice-box" style="margin-top:14px;font-size:0.84rem;">
+            上方筛选条件将实时联动下方全库套餐对比表，帮你快速定位符合预算的候选方案（不构成服务稳定性担保）。
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison Table -->
+      <div class="section-header" style="margin-bottom:14px;">
+        <div>
+          <h2 class="section-title">全库套餐动态对比表</h2>
+          <p id="compare-count" class="section-desc">共加载 {enrichedPlans.length} 条套餐记录</p>
+        </div>
+      </div>
+
+      <div class="table-scroll-wrap">
+        <table class="data-table" id="compare-table">
+          <thead>
+            <tr>
+              <th>品牌 / 套餐名称</th>
+              <th>数据状态</th>
+              <th>计费周期</th>
+              <th>标价</th>
+              <th>流量与重置周期</th>
+              <th>月均折算</th>
+              <th>每 100GB 成本</th>
+              <th>设备限制</th>
+              <th>线路</th>
+            </tr>
+          </thead>
+          <tbody id="compare-tbody">
+            {enrichedPlans.map((p) => (
+              <tr
+                data-cycle={p.billingCycle}
+                data-price={p.priceCny ?? 99999}
+                data-monthly={p.metrics.monthlyEquivalent ?? p.priceCny ?? 99999}
+                data-traffic={p.trafficGb ?? 0}
+                data-per100={p.metrics.costPer100Gb ?? 99999}
+              >
+                <td>
+                  <a href={`/brands/${p.brandSlug}/`} style="font-weight:700;color:var(--text-primary);">{p.brandName}</a>
+                  <div style="font-size:0.8rem;color:var(--text-muted);">{p.planName}</div>
+                </td>
+                <td><DataStatusBadge status={p.dataStatus} /></td>
+                <td>{BILLING_CYCLE_LABELS[p.billingCycle]}</td>
+                <td class="mono" style="font-weight:700;">{formatPrice(p.priceCny)}</td>
+                <td class="mono">
+                  {formatTraffic(p.trafficGb, p.trafficCycle)}
+                  <div style="font-size:0.74rem;color:var(--text-muted);">{TRAFFIC_CYCLE_LABELS[p.trafficCycle]}</div>
+                </td>
+                <td class="mono">{p.metrics.monthlyEquivalent !== null ? `¥${p.metrics.monthlyEquivalent}/月` : '一次性'}</td>
+                <td class="mono" style="font-weight:700;color:var(--brand-primary);">
+                  {p.metrics.costPer100Gb !== null ? `¥${p.metrics.costPer100Gb}` : '待核验'}
+                </td>
+                <td>{p.deviceLimit}</td>
+                <td><span class="badge badge-cyan">{p.routeCategory}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .calc-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+  .calc-grid input,
+  .calc-grid select {
+    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+  }
+  .calc-result {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+  }
+  .calc-result span {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+  .calc-result strong {
+    font-size: 1.05rem;
+    color: var(--brand-primary);
+  }
+  @media (max-width: 600px) {
+    .calc-grid,
+    .calc-result {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    // 1. Custom Cost Calculator
+    const priceEl = document.getElementById('calc-price');
+    const cycleEl = document.getElementById('calc-cycle');
+    const trafficEl = document.getElementById('calc-traffic');
+    const tcycleEl = document.getElementById('calc-tcycle');
+    const outM = document.getElementById('res-monthly');
+    const outY = document.getElementById('res-yearly');
+    const out100 = document.getElementById('res-per100');
+    const outNote = document.getElementById('res-note');
+
+    function updateCalc() {
+      const price = parseFloat(priceEl.value) || 0;
+      const traffic = parseFloat(trafficEl.value) || 0;
+      const cycle = cycleEl.value;
+      const tcycle = tcycleEl.value;
+
+      if (price <= 0 || traffic <= 0) {
+        outM.textContent = '--';
+        outY.textContent = '--';
+        out100.textContent = '--';
+        return;
+      }
+
+      if (cycle === 'lifetime' || tcycle === 'one_time_total') {
+        const per100 = (price / traffic) * 100;
+        outM.textContent = '一次性买断';
+        outY.textContent = `¥${price.toFixed(2)}（单次）`;
+        out100.textContent = `¥${per100.toFixed(2)}`;
+        outNote.textContent = '按一次性总流量折算（每 100GB 总流量成本），不适用按月重置的月均公式。';
+        return;
+      }
+
+      const months = cycle === 'yearly' ? 12 : cycle === 'quarterly' ? 3 : 1;
+      const monthly = price / months;
+      const yearly = monthly * 12;
+      const totalTraffic = traffic * months;
+      const per100 = (price / totalTraffic) * 100;
+
+      outM.textContent = `¥${monthly.toFixed(2)} / 月`;
+      outY.textContent = `¥${yearly.toFixed(2)} / 年`;
+      out100.textContent = `¥${per100.toFixed(2)}`;
+      outNote.textContent = `按 ${months} 个月周期累计可用 ${totalTraffic} GB（每月重置 ${traffic} GB）折算。`;
+    }
+
+    [priceEl, cycleEl, trafficEl, tcycleEl].forEach((el) => el?.addEventListener('input', updateCalc));
+    updateCalc();
+
+    // 2. Selection Assistant -> Live Table Filter & Sort
+    const bSel = document.getElementById('assist-budget');
+    const cSel = document.getElementById('assist-cycle');
+    const tSel = document.getElementById('assist-traffic');
+    const sSel = document.getElementById('assist-sort');
+    const tbody = document.getElementById('compare-tbody');
+    const countEl = document.getElementById('compare-count');
+
+    function updateTable() {
+      const maxBudget = parseFloat(bSel.value) || 99999;
+      const cycle = cSel.value;
+      const minTraffic = parseFloat(tSel.value) || 0;
+      const sortBy = sSel.value;
+
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      let visible = 0;
+
+      rows.sort((a, b) => {
+        if (sortBy === 'price') return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+        if (sortBy === 'traffic') return parseFloat(b.dataset.traffic) - parseFloat(a.dataset.traffic);
+        return parseFloat(a.dataset.per100) - parseFloat(b.dataset.per100);
+      });
+
+      rows.forEach((row) => {
+        tbody.appendChild(row);
+        const rCycle = row.dataset.cycle;
+        const rMonthly = parseFloat(row.dataset.monthly);
+        const rTraffic = parseFloat(row.dataset.traffic);
+        const okCycle = cycle === 'all' || rCycle === cycle;
+        const okBudget = maxBudget >= 999 || rMonthly <= maxBudget;
+        const okTraffic = minTraffic === 0 || rTraffic >= minTraffic;
+        const show = okCycle && okBudget && okTraffic;
+        row.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      countEl.textContent = `当前匹配 ${visible} / ${rows.length} 条套餐记录`;
+    }
+
+    [bSel, cSel, tSel, sSel].forEach((el) => el?.addEventListener('change', updateTable));
+  })();
+</script>

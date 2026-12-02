@@ -1,0 +1,189 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import BrandCard from '@components/BrandCard.astro';
+import FAQ from '@components/FAQ.astro';
+import { BRANDS } from '@data/brands';
+
+interface ScenarioConfig {
+  slug: 'value' | 'cheap' | 'stable' | 'beginner' | 'ai' | 'multi-device';
+  title: string;
+  h1: string;
+  description: string;
+  directAnswer: string;
+  checklist: string[];
+  avoidTips: string[];
+  faqs: { q: string; a: string }[];
+}
+
+export function getStaticPaths() {
+  const SCENARIOS: ScenarioConfig[] = [
+  {
+    slug: 'value',
+    title: '性价比 Clash 机场推荐：单位流量成本与长期价值对比',
+    h1: '性价比 Clash 机场推荐与判断方法',
+    description: '如何判断 Clash 机场的真实性价比？从每 100GB 折算单价、流量重置周期、Mihomo 协议兼容性与晚高峰可用性四个维度拆解性价比选购标准。',
+    directAnswer: '真正的性价比不是绝对低价，而是在晚高峰可用、支持 Clash/Mihomo 第三方导入的前提下，实现更低的每 100GB 实际有效流量成本。',
+    checklist: [
+      '用「套餐价格 ÷ 周期内总可用流量 × 100」换算每 100GB 成本，区分月重置与一次性总流量。',
+      '核对倍率节点说明：若热门香港/日本专线节点按 2x–3x 计费，实际可用流量会大幅缩水。',
+      '确认是否限制设备数或单线程限速，避免账面流量大但实际用不完。',
+    ],
+    avoidTips: [
+      '警惕超低价“无限流量”宣传，通常伴随严重超售或晚高峰高丢包。',
+      '不要在未实测 1 个月前直接购买大额年付套餐。',
+    ],
+    faqs: [
+      { q: '性价比机场的合理月付区间是多少？', a: '通常入门中转月付在 10–25 元/月区间，专线型月付在 30–60 元/月区间；具体需结合流量档位与倍率规则判断。' },
+    ],
+  },
+  {
+    slug: 'cheap',
+    title: '便宜 Clash 梯子推荐：低预算入门与轻量使用套餐指南',
+    h1: '便宜 Clash 梯子与低预算选购指南',
+    description: '预算有限如何挑选支持 Clash 的便宜梯子？对比低价月付套餐与不限时按量流量包的真实成本与适用边界。',
+    directAnswer: '如果每月实际消耗不足 50GB，低价轻量月付或一次性不限时流量包往往比高价大流量月付更省钱。',
+    checklist: [
+      '先估算真实月流量：纯网页/查资料/ChatGPT 文字交互通常每月 20–50GB 即可满足。',
+      '优先核对是否支持 Clash Verge Rev / Mihomo 导入，部分低价机场采用 Hysteria2 或 VLESS 协议降低带宽成本。',
+      '可采用「主力低价月付 + 1 个不限时小流量包」组合，兼顾预算与断网容灾。',
+    ],
+    avoidTips: [
+      '极低价直连节点在晚高峰与特殊时期波动明显，不宜作为唯一工作线路。',
+    ],
+    faqs: [
+      { q: '便宜梯子为什么很多都用 Hysteria2 协议？', a: 'Hysteria2 基于 UDP/QUIC，在普通直连带宽上能够提升弱网吞吐、降低机场线路采购成本，但需要客户端支持 Mihomo 内核。' },
+    ],
+  },
+  {
+    slug: 'stable',
+    title: '稳定 Clash 梯子推荐：IEPL/IPLC 专线与高可用中转选择',
+    h1: '稳定 Clash 梯子推荐与专线评估指南',
+    description: '晚高峰不卡顿的稳定 Clash 梯子怎么选？解析 IEPL/IPLC 跨境专线、多入口 BGP 中转与故障转移策略组配置思路。',
+    directAnswer: '决定稳定性的核心是过境链路结构（IEPL/IPLC 专线或优质多线中转）与运营商冗余，而非单纯的节点数量。',
+    checklist: [
+      '优先关注标注 IEPL/IPLC 专线或国内多线 BGP 入口的品牌档案。',
+      '在 Clash Verge Rev 中为关键业务配置 Fallback（故障转移）或 URL-Test 策略组。',
+      '准备 2 家不同上游线路的机场互为备份，才是工程意义上的高可用。',
+    ],
+    avoidTips: [
+      '不要轻信“100% 永不断线”承诺，任何跨境网络服务都可能因维护或路由波动出现短时异常。',
+    ],
+    faqs: [
+      { q: 'IEPL 和 IPLC 专线对普通用户有什么区别？', a: '两者均为低延迟点对点跨境内网传输，通常晚高峰丢包率显著低于公网直连；日常体验差异更多取决于机场带宽余量与超售控制。' },
+    ],
+  },
+  {
+    slug: 'beginner',
+    title: '新手 Clash 梯子推荐：零门槛导入与月付试错选择指南',
+    h1: '新手 Clash 梯子选购与入门指南',
+    description: '第一次使用 Clash 怎么选机场？掌握「月付起步 + 原生 Clash 订阅 + Clash Verge Rev」三步法，避免常见配置与购买坑。',
+    directAnswer: '新手只需记住三个原则：首选月付小额试错、确认提供原生 Clash/Mihomo 订阅链接、客户端安装开源活跃的 Clash Verge Rev 或 FlClash。',
+    checklist: [
+      '不要下载已停更的旧版 Clash for Windows，直接使用基于 Mihomo 内核的新版客户端。',
+      '优先选择后台带「一键导入 Clash」按钮、且自带分流规则的机场。',
+      '保存好机场官方公告频道或备用域名，避免网址变动后失联。',
+    ],
+    avoidTips: [
+      '不要在搜索引擎广告位下载来路不明的客户端安装包。',
+    ],
+    faqs: [
+      { q: '新手需要自己写 Clash 分流规则吗？', a: '不需要。主流支持 Clash 的机场在订阅 YAML 中都已内置国内直连、国外代理与广告拦截规则，导入即可使用。' },
+    ],
+  },
+  {
+    slug: 'ai',
+    title: 'AI 使用场景梯子推荐：ChatGPT、Claude 与 Gemini 节点选择',
+    h1: 'ChatGPT / Claude / Gemini 场景 Clash 梯子选择指南',
+    description: '使用 ChatGPT、Claude 和 Gemini 对 Clash 梯子有哪些特殊要求？详解节点地区支持、原生/干净落地 IP 与独立 AI 策略组分流。',
+    directAnswer: 'AI 场景对延迟敏感度中等，但对「节点所在地区合规性」和「出口 IP 纯净度」要求极高，且需要固定单一地区节点以降低风控概率。',
+    checklist: [
+      '确认机场提供美国、日本、新加坡、台湾或英国等受支持的 AI 服务地区节点（避开香港等受限地区）。',
+      '在 Clash 中为 OpenAI / Anthropic / Google Gemini 绑定固定节点，避免频繁跨国切换 IP 触发账号验证。',
+      '关注机场是否提供独立「AI 专用落地」或住宅/家宽落地节点。',
+    ],
+    avoidTips: [
+      '切勿在自动测速策略组（URL-Test）下频繁切换多国 IP 登录 Claude 或 ChatGPT 付费账号。',
+    ],
+    faqs: [
+      { q: '为什么能打开 Google 却打不开 ChatGPT 或 Claude？', a: '常见原因一是选到了香港等不支持地区节点，二是共享机房 IP 被风控拦截。在 Clash 中为 AI 域名单独指定干净的美日新节点即可缓解。' },
+    ],
+  },
+  {
+    slug: 'multi-device',
+    title: '多设备与大流量 Clash 机场推荐：并发限制与流量包对比',
+    h1: '多设备并发与大流量 Clash 机场选择指南',
+    description: '电脑、手机、平板、软路由多设备同时在线怎么选 Clash 机场？重点对比设备并发限制、500GB+ 流量档位与跨平台客户端兼容性。',
+    directAnswer: '多设备用户需同时核对「同时在线设备数限制（IP 并发限制）」与「单月重置流量上限」，优先选择不限设备数或 ≥5 台设备并发的套餐。',
+    checklist: [
+      '区分「订阅导入设备数」与「同时在线 IP 数」，部分机场对软路由与多终端审计较严格。',
+      '若经常观看 YouTube 4K 或下载大型镜像，建议直接评估 300GB–1000GB 月流量档位并测算边际单价。',
+      '确保同一订阅可跨 Windows (Clash Verge Rev)、Android (FlClash/CMFA) 与 iOS (Shadowrocket/Stash) 使用。',
+    ],
+    avoidTips: [
+      '不要将个人订阅链接随意分享给他人共用，极易触发机场防滥用封号机制。',
+    ],
+    faqs: [
+      { q: '多设备用户选软路由好还是各自装客户端好？', a: '家庭固定环境用 OpenClash / Mihomo 软路由可合并出口 IP 计数；移动办公场景则建议各设备独立安装客户端。' },
+    ],
+  },
+  ];
+  return SCENARIOS.map((item) => ({
+    params: { scenario: item.slug },
+    props: { config: item },
+  }));
+}
+
+const { config } = Astro.props;
+const matchedBrands = BRANDS.filter((b) => b.scenarios.includes(config.slug));
+---
+
+<BaseLayout title={config.title} description={config.description}>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb
+        items={[
+          { name: '梯子推荐', url: '/recommend/' },
+          { name: config.h1, url: `/recommend/${config.slug}/` },
+        ]}
+      />
+
+      <h1 style="margin:0 0 12px;font-size:clamp(1.65rem,2.8vw,2.25rem);">{config.h1}</h1>
+      <p class="section-desc" style="max-width:74ch;margin-bottom:22px;">{config.description}</p>
+
+      <div class="card" style="background:var(--brand-emerald-soft);border-color:rgba(16,185,129,0.28);margin-bottom:26px;">
+        <span class="badge badge-emerald" style="margin-bottom:8px;">核心选购结论</span>
+        <p style="margin:0;font-weight:600;color:var(--text-primary);">{config.directAnswer}</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:32px;">
+        <div class="card">
+          <h2 style="margin:0 0 12px;font-size:1.15rem;">✓ 本场景核心核对清单</h2>
+          <ul style="margin:0;padding-left:1.25em;color:var(--text-secondary);font-size:0.93rem;">
+            {config.checklist.map((c) => <li style="margin-bottom:8px;">{c}</li>)}
+          </ul>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 12px;font-size:1.15rem;">! 常见避坑提醒</h2>
+          <ul style="margin:0;padding-left:1.25em;color:var(--text-secondary);font-size:0.93rem;">
+            {config.avoidTips.map((t) => <li style="margin-bottom:8px;">{t}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">匹配本场景的品牌档案</h2>
+          <p class="section-desc">以下展示数据库中标注适配本场景的品牌记录（含待核验主推档案与演示样本）。</p>
+        </div>
+        <a href="/compare/" class="btn btn-primary btn-sm">前往成本计算器对比 →</a>
+      </div>
+
+      <div class="grid-3">
+        {matchedBrands.map((brand) => <BrandCard brand={brand} />)}
+      </div>
+
+      <FAQ items={config.faqs} />
+    </div>
+  </section>
+</BaseLayout>

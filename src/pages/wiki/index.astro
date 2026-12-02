@@ -1,0 +1,40 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { getCollection } from 'astro:content';
+import { formatDateCN } from '@utils/seo';
+
+const items = (await getCollection('wiki', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout
+  title="Clash 知识百科：代理协议、订阅机制、节点延迟与 DNS 基础"
+  description="面向中文用户的 Clash 与机场技术知识百科，清晰定义代理协议、节点倍率、网络延迟、DNS 污染与 AI/流媒体分流等核心概念。"
+>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb items={[{ name: '知识百科', url: '/wiki/' }]} />
+
+      <h1 style="margin:0 0 10px;font-size:clamp(1.7rem,2.8vw,2.3rem);">Clash 与机场知识百科</h1>
+      <p class="section-desc" style="max-width:74ch;margin-bottom:26px;">
+        建立统一、准确的技术术语认知，帮助你读懂机场套餐说明、评测指标与 Clash 配置文件字段。
+      </p>
+
+      <div class="grid-3">
+        {items.map((item) => (
+          <a href={`/wiki/${item.id}/`} class="card card-hover" style="color:var(--text-primary);display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-emerald">{item.data.category}</span>
+              <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">{formatDateCN(item.data.pubDate)}</span>
+            </div>
+            <h2 style="margin:0;font-size:1.1rem;line-height:1.38;">{item.data.title}</h2>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);flex:1;">{item.data.description}</p>
+            <span style="font-size:0.84rem;font-weight:700;color:var(--brand-primary);">查看词条详情 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

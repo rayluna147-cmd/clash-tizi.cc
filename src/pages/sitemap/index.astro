@@ -1,0 +1,118 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { BRANDS } from '@data/brands';
+import { COMPATIBILITY_TOPICS } from '@data/compatibility';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides', ({ data }) => !data.draft);
+const reviews = await getCollection('reviews', ({ data }) => !data.draft);
+const network = await getCollection('network', ({ data }) => !data.draft);
+const wiki = await getCollection('wiki', ({ data }) => !data.draft);
+---
+
+<BaseLayout
+  title="HTML 网站地图"
+  description="Clash 梯子指南（clash-tizi.cc）完整 HTML 网站地图，快速访问全部推荐专题、排行榜、机场品牌档案、兼容矩阵与知识指南。"
+>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb items={[{ name: 'HTML 网站地图', url: '/sitemap/' }]} />
+
+      <h1 style="margin:0 0 10px;">Clash 梯子指南 HTML 网站地图</h1>
+      <p class="section-desc" style="margin-bottom:26px;">
+        与 <a href="/sitemap-index.xml">XML Sitemap</a> 及 <a href="/robots.txt">robots.txt</a> 保持一致，收录全站全部规范公开页面。
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h2 style="margin:0 0 12px;font-size:1.1rem;">核心商业导航与推荐</h2>
+          <ul class="map-list">
+            <li><a href="/">首页</a></li>
+            <li><a href="/recommend/">Clash 梯子推荐中心</a></li>
+            <li><a href="/recommend/value/">性价比 Clash 机场</a></li>
+            <li><a href="/recommend/cheap/">便宜低预算梯子</a></li>
+            <li><a href="/recommend/stable/">稳定线路 Clash 梯子</a></li>
+            <li><a href="/recommend/beginner/">新手 Clash 梯子推荐</a></li>
+            <li><a href="/recommend/ai/">ChatGPT / AI 场景梯子</a></li>
+            <li><a href="/recommend/multi-device/">多设备与大流量场景</a></li>
+            <li><a href="/compare/">套餐智能对比与成本计算器</a></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 12px;font-size:1.1rem;">机场排行榜</h2>
+          <ul class="map-list">
+            <li><a href="/ranking/">机场综合排行榜</a></li>
+            <li><a href="/ranking/monthly/">月付机场排行榜</a></li>
+            <li><a href="/ranking/yearly/">年付机场排行榜</a></li>
+            <li><a href="/ranking/lifetime/">一次性 / 不限时套餐榜</a></li>
+            <li><a href="/ranking/value/">性价比排行榜</a></li>
+            <li><a href="/ranking/traffic/">大流量排行榜</a></li>
+          </ul>
+
+          <h2 style="margin:20px 0 12px;font-size:1.1rem;">机场品牌数据库</h2>
+          <ul class="map-list">
+            <li><a href="/brands/">全部机场品牌</a></li>
+            {BRANDS.map((b) => (
+              <li><a href={`/brands/${b.slug}/`}>{b.brandName}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 12px;font-size:1.1rem;">订阅兼容性与格式</h2>
+          <ul class="map-list">
+            <li><a href="/compatibility/">Clash 订阅兼容性总览</a></li>
+            <li><a href="/subscription/">Clash 订阅格式与第三方导入</a></li>
+            {COMPATIBILITY_TOPICS.map((t) => (
+              <li><a href={`/compatibility/${t.slug}/`}>{t.name}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 12px;font-size:1.1rem;">选购指南与评测</h2>
+          <ul class="map-list">
+            <li><a href="/guide/">选购指南总览</a></li>
+            {guides.map((g) => <li><a href={`/guide/${g.id}/`}>{g.data.title}</a></li>)}
+            <li><a href="/reviews/">机场评测中心</a></li>
+            {reviews.map((r) => <li><a href={`/reviews/${r.id}/`}>{r.data.title}</a></li>)}
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 12px;font-size:1.1rem;">线路指南与知识百科</h2>
+          <ul class="map-list">
+            <li><a href="/network/">线路指南总览</a></li>
+            {network.map((n) => <li><a href={`/network/${n.id}/`}>{n.data.title}</a></li>)}
+            <li><a href="/wiki/">知识百科总览</a></li>
+            {wiki.map((w) => <li><a href={`/wiki/${w.id}/`}>{w.data.title}</a></li>)}
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 12px;font-size:1.1rem;">关于与合规文档</h2>
+          <ul class="map-list">
+            <li><a href="/about/">关于我们</a></li>
+            <li><a href="/contact/">联系与品牌收录</a></li>
+            <li><a href="/editorial-policy/">编辑与评分方法论</a></li>
+            <li><a href="/affiliate-disclosure/">推广披露声明</a></li>
+            <li><a href="/privacy/">隐私政策</a></li>
+            <li><a href="/terms/">服务条款与免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .map-list {
+    margin: 0;
+    padding-left: 1.15em;
+    display: grid;
+    gap: 7px;
+    font-size: 0.9rem;
+  }
+</style>

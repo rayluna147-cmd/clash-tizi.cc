@@ -1,0 +1,123 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import DataStatusBadge from '@components/DataStatusBadge.astro';
+import PromotionSlot from '@components/PromotionSlot.astro';
+import { RANKING_META, getRankedEntries, type RankingKey } from '@utils/ranking';
+import { BILLING_CYCLE_LABELS, formatPrice, formatTraffic } from '@utils/pricing';
+import { SITE } from '@data/site';
+
+const meta = RANKING_META.overall;
+const entries = getRankedEntries('overall');
+const tabKeys: RankingKey[] = ['overall', 'monthly', 'yearly', 'lifetime', 'value', 'traffic'];
+---
+
+<BaseLayout
+  title="Clash 机场排行榜：综合/月付/年付/一次性套餐榜单与评分标准"
+  description="公开透明的 Clash 机场排行榜：展示综合榜、月付榜、年付榜、不限时一次性榜、性价比榜与大流量榜，明确评分维度、数据来源并独立区分商业推广位。"
+>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb items={[{ name: '机场排行', url: '/ranking/' }]} />
+
+      <h1 style="margin:0 0 10px;font-size:clamp(1.7rem,2.8vw,2.3rem);">{meta.title}</h1>
+      <p class="section-desc" style="max-width:74ch;margin-bottom:20px;">{meta.description}</p>
+
+      <!-- Ranking Navigation Tabs -->
+      <div class="rank-tabs" role="navigation" aria-label="排行榜分类切换">
+        {tabKeys.map((k) => (
+          <a
+            href={k === 'overall' ? '/ranking/' : `/ranking/${k}/`}
+            class:list={['rank-tab', { active: k === 'overall' }]}
+          >
+            {RANKING_META[k].shortTitle}
+          </a>
+        ))}
+      </div>
+
+      <!-- Independent Promotion Slot -->
+      <div style="margin:22px 0;">
+        <PromotionSlot slotKey="rankingBanner" compact />
+      </div>
+
+      <!-- Editorial Ranking Table -->
+      <div class="table-scroll-wrap" style="margin-bottom:28px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>编辑排序</th>
+              <th>机场品牌</th>
+              <th>数据状态</th>
+              <th>代表套餐</th>
+              <th>线路分类</th>
+              <th>评分拆解</th>
+              <th>综合分</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {entries.map((item) => (
+              <tr>
+                <td><strong class="mono" style="font-size:1.1rem;color:var(--brand-primary);">#{item.rank}</strong></td>
+                <td>
+                  <a href={`/brands/${item.brand.slug}/`} style="font-weight:700;color:var(--text-primary);">
+                    {item.brand.brandName}
+                  </a>
+                </td>
+                <td><DataStatusBadge status={item.brand.dataStatus} /></td>
+                <td class="mono" style="font-size:0.85rem;">
+                  {item.featuredPlan
+                    ? `${BILLING_CYCLE_LABELS[item.featuredPlan.billingCycle]} ${formatPrice(item.featuredPlan.priceCny)} / ${formatTraffic(item.featuredPlan.trafficGb, item.featuredPlan.trafficCycle)}`
+                    : '待核验'}
+                </td>
+                <td><span class="badge badge-cyan">{item.brand.routeCategory}</span></td>
+                <td style="font-size:0.82rem;color:var(--text-secondary);">{item.scoreBreakdown}</td>
+                <td><span class="badge badge-blue mono">{item.compositeScore}</span></td>
+                <td>
+                  <a href={`/brands/${item.brand.slug}/`} class="btn btn-secondary btn-sm">详情</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Methodology & Transparency Card -->
+      <div class="card">
+        <h2 style="margin:0 0 12px;font-size:1.18rem;">本榜单评分标准与数据说明</h2>
+        <p style="margin:0 0 10px;font-size:0.92rem;color:var(--text-secondary);">
+          <strong>计算权重：</strong>{meta.weightsText}｜<strong>最近核对：</strong>{SITE.updatedAt}
+        </p>
+        <ul style="margin:0 0 12px;padding-left:1.25em;font-size:0.9rem;color:var(--text-secondary);">
+          {meta.criteria.map((c) => <li>{c}</li>)}
+        </ul>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted);">
+          说明：未完成价格与线路核验的品牌（如标记为「待补充核验」的档案）暂不进入客观数值排序；演示样本仅用于验证排序算法与页面展示逻辑。详见 <a href="/editorial-policy/">编辑与评分政策</a> 及 <a href="/affiliate-disclosure/">推广披露</a>。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rank-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .rank-tab {
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .rank-tab:hover,
+  .rank-tab.active {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #fff;
+  }
+</style>

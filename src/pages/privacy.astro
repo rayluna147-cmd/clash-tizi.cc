@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout title="隐私政策" description="Clash 梯子指南（clash-tizi.cc）的隐私保护说明与数据收集政策。">
+  <section class="section-sm">
+    <div class="container" style="max-width:860px;">
+      <Breadcrumb items={[{ name: '隐私政策', url: '/privacy/' }]} />
+      <h1 style="margin:0 0 14px;">隐私政策</h1>
+      <div class="prose">
+        <p>最后更新日期：{SITE.updatedAt}</p>
+        <p>{SITE.name}（{SITE.domain}）是一款纯静态生成的中文知识与导航网站。我们尊重并保护访问者的隐私：</p>
+        <ul>
+          <li><strong>不收集敏感个人身份信息</strong>：本站无用户注册系统，不主动收集您的姓名、手机号或支付信息。</li>
+          <li><strong>本地偏好存储</strong>：深浅色主题切换偏好仅保存在您的浏览器 <code>localStorage</code> 中，不会上传至任何服务器。</li>
+          <li><strong>第三方外链</strong>：当您点击品牌官网或推广链接离开本站后，目标网站的隐私政策由该第三方独立负责。</li>
+          <li><strong>基础访问日志</strong>：托管与 CDN 基础设施（如 Cloudflare）可能按其标准安全策略处理匿名化网络请求日志以防御恶意攻击。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

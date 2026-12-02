@@ -1,0 +1,216 @@
+---
+import type { Brand } from '@data/brands/types';
+import { getPlansByBrandId } from '@data/plans';
+import { BILLING_CYCLE_LABELS, calculatePlanMetrics, formatPrice, formatTraffic } from '@utils/pricing';
+import DataStatusBadge from './DataStatusBadge.astro';
+
+interface Props {
+  brand: Brand;
+  highlightPromo?: boolean;
+}
+
+const { brand, highlightPromo = false } = Astro.props;
+const plans = getPlansByBrandId(brand.brandId);
+const corePlan = plans.find((p) => p.billingCycle === 'monthly') ?? plans[0] ?? null;
+const metrics = corePlan ? calculatePlanMetrics(corePlan) : null;
+const targetUrl = brand.promotionUrl || brand.registrationUrl;
+---
+
+<article class:list={['card card-hover brand-card', { 'promo-highlight': highlightPromo || brand.isFeaturedPromo }]}>
+  <div class="brand-card-head">
+    <div class="brand-identity">
+      <div class="brand-avatar" style={`background:${brand.accentColor}`}>
+        {brand.logoText}
+      </div>
+      <div>
+        <h3 class="brand-name">
+          <a href={`/brands/${brand.slug}/`}>{brand.brandName}</a>
+        </h3>
+        <div class="brand-meta-row">
+          <DataStatusBadge status={brand.dataStatus} />
+          {brand.promoTag && <span class="badge badge-blue">{brand.promoTag}</span>}
+        </div>
+      </div>
+    </div>
+    <span class="badge badge-cyan">{brand.routeCategory}</span>
+  </div>
+
+  <p class="brand-intro">{brand.introduction}</p>
+
+  {corePlan && (
+    <div class="brand-plan-box">
+      <div class="plan-stat">
+        <span class="stat-label">折前价 ({BILLING_CYCLE_LABELS[corePlan.billingCycle]})</span>
+        <strong class="stat-val mono">{formatPrice(corePlan.priceCny)}</strong>
+      </div>
+      <div class="plan-stat">
+        <span class="stat-label">每月流量</span>
+        <strong class="stat-val mono">{formatTraffic(corePlan.trafficGb, corePlan.trafficCycle)}</strong>
+      </div>
+      <div class="plan-stat">
+        <span class="stat-label">每 100GB 折前</span>
+        <strong class="stat-val mono">
+          {metrics?.costPer100Gb !== null && metrics?.costPer100Gb !== undefined ? `¥${metrics.costPer100Gb}` : '待核验'}
+        </strong>
+      </div>
+    </div>
+  )}
+
+  <div class="brand-compat-tags">
+    {corePlan?.couponCode && (
+      <button type="button" class="compat-chip coupon-btn" data-code={corePlan.couponCode} title="点击复制优惠码">
+        优惠码：<strong class="mono">{corePlan.couponCode}</strong>（点此复制）
+      </button>
+    )}
+    <span class="compat-chip">Clash/Mihomo 兼容</span>
+    <span class="compat-chip">更新：{brand.updatedAt}</span>
+  </div>
+
+  <div class="brand-card-actions">
+    <a href={`/brands/${brand.slug}/`} class="btn btn-secondary btn-sm">品牌档案</a>
+    <a href={`/reviews/${brand.slug}-review/`} class="btn btn-outline btn-sm">万字评测</a>
+    {targetUrl && (
+      <a
+        href={targetUrl}
+        target="_blank"
+        rel="nofollow sponsored noopener"
+        class="btn btn-primary btn-sm"
+      >
+        官网注册 ↗
+      </a>
+    )}
+  </div>
+</article>
+
+<style>
+  .brand-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .promo-highlight {
+    border-color: rgba(37, 99, 235, 0.45);
+    box-shadow: 0 4px 18px rgba(37, 99, 235, 0.08);
+  }
+  .brand-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .brand-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    margin: 0 0 5px;
+    font-size: 1.06rem;
+    line-height: 1.2;
+  }
+  .brand-name a {
+    color: var(--text-primary);
+  }
+  .brand-name a:hover {
+    color: var(--brand-primary);
+  }
+  .brand-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .brand-intro {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .brand-plan-box {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+  }
+  .plan-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .stat-label {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+  .stat-val {
+    font-size: 0.96rem;
+    color: var(--text-primary);
+  }
+  .brand-compat-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .compat-chip {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+  }
+  .coupon-btn {
+    cursor: pointer;
+    color: var(--brand-primary);
+    border-color: rgba(37, 99, 235, 0.35);
+    background: var(--brand-primary-soft);
+  }
+  .coupon-btn:hover {
+    background: var(--brand-primary);
+    color: #fff;
+  }
+  .brand-card-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 10px;
+    padding-top: 6px;
+  }
+  .brand-card-actions .btn {
+    flex: 1;
+  }
+</style>
+
+<script is:inline>
+  if (!window.__ctCouponBound) {
+    window.__ctCouponBound = true;
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.coupon-btn');
+      if (!btn) return;
+      const code = btn.getAttribute('data-code');
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        const orig = btn.innerHTML;
+        btn.textContent = `已复制 ${code} ✓`;
+        setTimeout(() => { btn.innerHTML = orig; }, 1600);
+      } catch {
+        alert(`优惠码：${code}`);
+      }
+    });
+  }
+</script>

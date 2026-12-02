@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout title="服务条款与免责声明" description="使用 Clash 梯子指南（clash-tizi.cc）时的服务条款、内容参考边界与风险免责声明。">
+  <section class="section-sm">
+    <div class="container" style="max-width:860px;">
+      <Breadcrumb items={[{ name: '服务条款', url: '/terms/' }]} />
+      <h1 style="margin:0 0 14px;">服务条款与免责声明</h1>
+      <div class="prose">
+        <p>最后更新日期：{SITE.updatedAt}</p>
+        <ul>
+          <li><strong>信息参考性质</strong>：本站展示的品牌资料、套餐价格、线路科普与兼容矩阵仅作为信息整理与选购决策参考，不构成对任何第三方服务商稳定性、持续运营能力或退款政策的担保。</li>
+          <li><strong>非官方身份声明</strong>：本站为独立第三方导航与资料平台，绝不冒充任何机场品牌或代理客户端软件的官方网站。</li>
+          <li><strong>合规使用提醒</strong>：用户应自行遵守所在地适用法律法规，合理合规地使用网络技术与工具。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

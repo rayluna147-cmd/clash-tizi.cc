@@ -1,0 +1,153 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import BrandCard from '@components/BrandCard.astro';
+import { BRANDS } from '@data/brands';
+import { SITE } from '@data/site';
+import { getItemListSchema } from '@utils/schema';
+
+const listSchema = getItemListSchema(
+  'Clash 机场品牌数据库',
+  BRANDS.map((b, i) => ({
+    name: b.brandName,
+    url: `/brands/${b.slug}/`,
+    position: i + 1,
+  }))
+);
+---
+
+<BaseLayout
+  title="机场品牌数据库：全部 Clash 机场资料、套餐与兼容性检索"
+  description="结构化收录 Clash 机场品牌档案、数据核验状态、线路类型、Mihomo 客户端兼容性与套餐更新记录，支持按关键词、线路与数据状态实时筛选。"
+  schemas={[listSchema]}
+>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb items={[{ name: '品牌数据库', url: '/brands/' }]} />
+
+      <div class="page-head">
+        <h1>机场品牌数据库</h1>
+        <p class="section-desc">
+          所有品牌均采用单源数据结构维护，修改一次品牌或套餐字段后全站卡片、排行榜与对比工具同步更新。
+        </p>
+      </div>
+
+      <div class="notice-box notice-amber" style="margin-bottom:22px;">
+        <strong>透明披露：</strong>{SITE.dataTransparencyNotice}
+      </div>
+
+      <!-- Interactive Filter Bar (No new indexable URLs generated) -->
+      <div class="card filter-panel" style="margin-bottom:24px;">
+        <div class="filter-row">
+          <div class="filter-group">
+            <label for="brand-search">关键词筛选</label>
+            <input id="brand-search" type="search" placeholder="输入品牌名、协议或线路关键词..." />
+          </div>
+          <div class="filter-group">
+            <label for="route-filter">线路分类</label>
+            <select id="route-filter">
+              <option value="all">全部线路</option>
+              <option value="IEPL/IPLC">IEPL/IPLC 专线</option>
+              <option value="中转线路">中转线路</option>
+              <option value="BGP混合">BGP 混合</option>
+              <option value="待补充">待补充</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="status-filter">数据状态</label>
+            <select id="status-filter">
+              <option value="all">全部状态</option>
+              <option value="brand_provided">品牌提供资料</option>
+              <option value="official_public">官方公开资料</option>
+              <option value="pending_verification">待补充核验</option>
+            </select>
+          </div>
+        </div>
+        <div id="filter-count" style="margin-top:10px;font-size:0.84rem;color:var(--text-muted);">
+          当前显示 {BRANDS.length} 个品牌档案
+        </div>
+      </div>
+
+      <div id="brand-grid" class="grid-3">
+        {BRANDS.map((brand) => (
+          <div
+            class="brand-filter-item"
+            data-name={`${brand.brandName} ${brand.englishName} ${brand.protocolSupport.join(' ')} ${brand.networkRoutes.join(' ')}`.toLowerCase()}
+            data-route={brand.routeCategory}
+            data-status={brand.dataStatus}
+          >
+            <BrandCard brand={brand} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+  }
+  .filter-row {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 14px;
+  }
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .filter-group label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+  .filter-group input,
+  .filter-group select {
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+  }
+  @media (max-width: 720px) {
+    .filter-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const qInput = document.getElementById('brand-search');
+    const routeSel = document.getElementById('route-filter');
+    const statusSel = document.getElementById('status-filter');
+    const countEl = document.getElementById('filter-count');
+    const items = Array.from(document.querySelectorAll('.brand-filter-item'));
+
+    function applyFilter() {
+      const q = (qInput?.value || '').trim().toLowerCase();
+      const route = routeSel?.value || 'all';
+      const status = statusSel?.value || 'all';
+      let visible = 0;
+
+      items.forEach((el) => {
+        const matchQ = !q || (el.dataset.name || '').includes(q);
+        const matchRoute = route === 'all' || el.dataset.route === route;
+        const matchStatus = status === 'all' || el.dataset.status === status;
+        const show = matchQ && matchRoute && matchStatus;
+        el.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      if (countEl) countEl.textContent = `当前显示 ${visible} / ${items.length} 个品牌档案`;
+    }
+
+    qInput?.addEventListener('input', applyFilter);
+    routeSel?.addEventListener('change', applyFilter);
+    statusSel?.addEventListener('change', applyFilter);
+  })();
+</script>

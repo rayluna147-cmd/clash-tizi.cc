@@ -1,0 +1,68 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import CompatibilityMatrix from '@components/CompatibilityMatrix.astro';
+import FAQ from '@components/FAQ.astro';
+import { COMPATIBILITY_TOPICS } from '@data/compatibility';
+
+export function getStaticPaths() {
+  return COMPATIBILITY_TOPICS.map((topic) => ({
+    params: { slug: topic.slug },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+---
+
+<BaseLayout
+  title={`${topic.name}｜Clash 机场订阅兼容性指南`}
+  description={topic.summary}
+>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb
+        items={[
+          { name: '订阅兼容', url: '/compatibility/' },
+          { name: topic.name, url: `/compatibility/${topic.slug}/` },
+        ]}
+      />
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <span class="badge badge-blue">{topic.category}</span>
+        <span class="badge badge-emerald">{topic.status}</span>
+      </div>
+      <h1 style="margin:0 0 12px;font-size:clamp(1.65rem,2.8vw,2.25rem);">{topic.name}</h1>
+      <p class="section-desc" style="max-width:74ch;margin-bottom:24px;">{topic.summary}</p>
+
+      <div class="grid-2" style="margin-bottom:28px;">
+        <div class="card">
+          <h2 style="margin:0 0 12px;font-size:1.14rem;">技术规格与适用范围</h2>
+          <p style="margin:0 0 8px;font-size:0.92rem;"><strong>适用平台：</strong>{topic.platforms}</p>
+          <p style="margin:0 0 8px;font-size:0.92rem;"><strong>内核架构：</strong>{topic.kernel}</p>
+          <p style="margin:0 0 10px;font-size:0.92rem;"><strong>支持协议：</strong></p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            {topic.supportedProtocols.map((p) => <span class="badge badge-neutral mono">{p}</span>)}
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 12px;font-size:1.14rem;">核心选购要点</h2>
+          <ul style="margin:0;padding-left:1.25em;font-size:0.92rem;color:var(--text-secondary);">
+            {topic.keyTakeaways.map((k) => <li style="margin-bottom:8px;">{k}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:32px;">
+        <h2 style="margin:0 0 10px;font-size:1.14rem;">机场订阅导入与兼容说明</h2>
+        <p style="margin:0;font-size:0.94rem;color:var(--text-secondary);">{topic.subscriptionNotes}</p>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:14px;">站内品牌兼容性速查</h2>
+      <CompatibilityMatrix compact />
+
+      <FAQ items={topic.faqs} />
+    </div>
+  </section>
+</BaseLayout>

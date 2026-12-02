@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { DATA_STATUS_META } from '@data/brands/types';
+---
+
+<BaseLayout title="编辑政策与排行榜评分方法论" description="公开 Clash 梯子指南的排行榜评分维度、数据状态分类体系与内容核验更新规范。">
+  <section class="section-sm">
+    <div class="container" style="max-width:860px;">
+      <Breadcrumb items={[{ name: '编辑与评分政策', url: '/editorial-policy/' }]} />
+      <h1 style="margin:0 0 14px;">编辑政策与排行榜评分方法论</h1>
+      <div class="prose">
+        <h2>一、八级数据状态分类体系</h2>
+        <p>为杜绝将未核验报价、推广文案或功能演示数据误导为“独立实测结论”，本站为每条品牌与套餐数据强制标注状态：</p>
+        <ul>
+          {Object.values(DATA_STATUS_META).map((m) => (
+            <li><strong>{m.label}</strong>：{m.description}</li>
+          ))}
+        </ul>
+
+        <h2>二、排行榜评分构成</h2>
+        <p>本站综合榜单由五个透明维度加权计算：套餐价格与单位流量价值（30%）、Clash/Mihomo 客户端兼容性（25%）、线路规格与协议支持（20%）、资料完整度（15%）与更新及时性（10%）。</p>
+        <p>各垂直榜单（月付、年付、一次性/不限时、性价比、大流量）针对各自周期特性调整权重，并在每个榜单页面底部公开说明。</p>
+
+        <h2>三、价格与流量去重及核验规范</h2>
+        <p>同一品牌、同一套餐、同一计费周期、价格与流量完全一致的记录只保留一条；不同计费周期即使总价相同亦独立建档，并严格区分「每月重置流量」与「一次性总流量」。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

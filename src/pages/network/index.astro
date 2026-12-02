@@ -1,0 +1,40 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { getCollection } from 'astro:content';
+import { formatDateCN } from '@utils/seo';
+
+const items = (await getCollection('network', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout
+  title="机场线路指南：BGP、IEPL、IPLC、中转与直连原理对比"
+  description="系统科普机场常见线路类型（IEPL、IPLC、BGP 多线入口、公网中转与海外直连），帮助用户理解晚高峰延迟、丢包率与套餐定价之间的真实关系。"
+>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb items={[{ name: '线路指南', url: '/network/' }]} />
+
+      <h1 style="margin:0 0 10px;font-size:clamp(1.7rem,2.8vw,2.3rem);">机场线路指南</h1>
+      <p class="section-desc" style="max-width:74ch;margin-bottom:26px;">
+        线路结构决定了机场的物理成本与晚高峰抗拥堵上限。阅读下方技术对比，辨别真实专线、优质中转与普通直连。
+      </p>
+
+      <div class="grid-3">
+        {items.map((item) => (
+          <a href={`/network/${item.id}/`} class="card card-hover" style="color:var(--text-primary);display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge badge-cyan">{item.data.routeType ?? item.data.category}</span>
+              <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">{formatDateCN(item.data.pubDate)}</span>
+            </div>
+            <h2 style="margin:0;font-size:1.1rem;line-height:1.38;">{item.data.title}</h2>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);flex:1;">{item.data.description}</p>
+            <span style="font-size:0.84rem;font-weight:700;color:var(--brand-primary);">阅读线路详解 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

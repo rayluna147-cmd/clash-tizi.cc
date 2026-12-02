@@ -1,0 +1,61 @@
+---
+import { BRANDS } from '@data/brands';
+import DataStatusBadge from './DataStatusBadge.astro';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+
+const statusSymbol = (val: 'supported' | 'partial' | 'pending') => {
+  if (val === 'supported') return { text: '✓ 支持', cls: 'badge-emerald' };
+  if (val === 'partial') return { text: '◐ 部分', cls: 'badge-cyan' };
+  return { text: '待核验', cls: 'badge-amber' };
+};
+---
+
+<div class="table-scroll-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>机场品牌</th>
+        <th>数据状态</th>
+        <th>Clash YAML</th>
+        <th>Clash Verge Rev</th>
+        <th>Mihomo 内核</th>
+        <th>FlClash</th>
+        <th>第三方导入</th>
+        {!compact && <th>主要协议</th>}
+        <th>更新时间</th>
+      </tr>
+    </thead>
+    <tbody>
+      {BRANDS.map((brand) => {
+        const c = brand.clientCompatibility;
+        const sYaml = statusSymbol(c.clashYaml);
+        const sVerge = statusSymbol(c.clashVergeRev);
+        const sMihomo = statusSymbol(c.mihomo);
+        const sFl = statusSymbol(c.flclash);
+        const sThird = statusSymbol(c.thirdPartyImport);
+        return (
+          <tr>
+            <td>
+              <a href={`/brands/${brand.slug}/`} style="font-weight:700;color:var(--text-primary);">
+                {brand.brandName}
+              </a>
+            </td>
+            <td><DataStatusBadge status={brand.dataStatus} /></td>
+            <td><span class={`badge ${sYaml.cls}`}>{sYaml.text}</span></td>
+            <td><span class={`badge ${sVerge.cls}`}>{sVerge.text}</span></td>
+            <td><span class={`badge ${sMihomo.cls}`}>{sMihomo.text}</span></td>
+            <td><span class={`badge ${sFl.cls}`}>{sFl.text}</span></td>
+            <td><span class={`badge ${sThird.cls}`}>{sThird.text}</span></td>
+            {!compact && <td class="mono" style="font-size:0.82rem;">{c.protocols.join(' / ')}</td>}
+            <td class="mono" style="font-size:0.82rem;color:var(--text-muted);">{brand.updatedAt}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

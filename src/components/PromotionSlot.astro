@@ -1,0 +1,120 @@
+---
+import { PROMOTIONS } from '@data/promotions';
+import { getBrandBySlug } from '@data/brands';
+import DataStatusBadge from './DataStatusBadge.astro';
+
+interface Props {
+  slotKey?: keyof typeof PROMOTIONS.slots;
+  compact?: boolean;
+}
+
+const { slotKey = 'rankingBanner', compact = false } = Astro.props;
+const brand = getBrandBySlug(PROMOTIONS.primaryBrandSlug);
+const slotConfig = PROMOTIONS.slots[slotKey];
+const outboundUrl = brand?.promotionUrl || brand?.registrationUrl;
+---
+
+{brand && slotConfig.enabled && (
+  <aside class:list={['promo-slot card', { compact }]} aria-label="商业合作推广位">
+    <div class="promo-slot-header">
+      <div class="promo-badges">
+        <span class="badge badge-blue">{slotConfig.label}</span>
+        <DataStatusBadge status={brand.dataStatus} />
+      </div>
+      <a href="/affiliate-disclosure/" class="disclosure-link">推广披露说明</a>
+    </div>
+
+    <div class="promo-slot-body">
+      <div class="promo-brand-info">
+        <div class="promo-avatar" style={`background:${brand.accentColor}`}>{brand.logoText}</div>
+        <div>
+          <h3><a href={`/brands/${brand.slug}/`}>{brand.brandName}</a> <small class="mono">{brand.englishName}</small></h3>
+          <p>{brand.introduction}</p>
+        </div>
+      </div>
+
+      <div class="promo-slot-cta">
+        {outboundUrl ? (
+          <a href={outboundUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary">
+            前往官方注册 ↗
+          </a>
+        ) : (
+          <a href={`/brands/${brand.slug}/`} class="btn btn-primary">
+            查看品牌档案（链接待核验）
+          </a>
+        )}
+      </div>
+    </div>
+  </aside>
+)}
+
+<style>
+  .promo-slot {
+    border: 1px solid rgba(37, 99, 235, 0.3);
+    background: linear-gradient(135deg, var(--brand-primary-soft) 0%, var(--bg-card) 65%);
+  }
+  .promo-slot.compact {
+    padding: 16px;
+  }
+  .promo-slot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .promo-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .disclosure-link {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-decoration: underline;
+  }
+  .promo-slot-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .promo-brand-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1;
+    min-width: 240px;
+  }
+  .promo-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .promo-brand-info h3 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+  }
+  .promo-brand-info h3 a {
+    color: var(--text-primary);
+  }
+  .promo-brand-info h3 small {
+    font-weight: 500;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-left: 6px;
+  }
+  .promo-brand-info p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+</style>

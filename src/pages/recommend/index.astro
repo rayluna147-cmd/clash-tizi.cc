@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import BrandCard from '@components/BrandCard.astro';
+import PromotionSlot from '@components/PromotionSlot.astro';
+import FAQ from '@components/FAQ.astro';
+import { BRANDS } from '@data/brands';
+
+const scenarioCards = [
+  { slug: 'value', title: '性价比 Clash 机场', desc: '按每 100GB 折算单价筛选高价值方案，拒绝虚高定价。' },
+  { slug: 'cheap', title: '便宜低预算梯子', desc: '适合学生、轻量浏览与 10–20 元月付试错预算。' },
+  { slug: 'stable', title: '稳定线路 Clash 梯子', desc: '聚焦 IEPL / IPLC 专线与晚高峰高可用中转结构。' },
+  { slug: 'beginner', title: '新手 Clash 梯子推荐', desc: '一键导入 Clash Verge Rev、月付低风险起步策略。' },
+  { slug: 'ai', title: 'ChatGPT / Claude / AI 场景', desc: '关注落地纯净度、地区分流与稳定长连接需求。' },
+  { slug: 'multi-device', title: '多设备与大流量场景', desc: '多终端同时在线、4K 流媒体与 500GB+ 流量档位。' },
+];
+
+const faqs = [
+  {
+    q: 'Clash 梯子推荐为什么不直接给出唯一「第一名」？',
+    a: '不同用户的预算、每月流量消耗、本地宽带运营商（电信/联通/移动）以及是否需要 AI/流媒体解锁差异极大。按使用场景匹配套餐周期和线路结构，比盲信单一榜单更可靠。',
+  },
+  {
+    q: '新手第一次买 Clash 机场应该买月付还是年付？',
+    a: '强烈建议优先选择月付或小流量套餐试错，确认晚高峰在本地宽带下稳定、且能正常导入 Clash Verge Rev / Mihomo 后，再考虑是否延长周期。',
+  },
+];
+---
+
+<BaseLayout
+  title="Clash 梯子推荐中心：按场景筛选支持 Clash 的机场服务"
+  description="Clash 梯子怎么选？按性价比、低预算、稳定专线、新手入门、ChatGPT/AI 与多设备大流量六大场景提供结构化选购建议与品牌档案入口。"
+>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb items={[{ name: '梯子推荐', url: '/recommend/' }]} />
+
+      <h1 style="margin:0 0 10px;font-size:clamp(1.7rem,2.8vw,2.3rem);">Clash 梯子推荐中心</h1>
+      <p class="section-desc" style="max-width:72ch;margin-bottom:24px;">
+        针对「Clash 梯子哪个好」「支持 Clash 的机场怎么选」等核心问题，本站按 6 大真实使用场景拆解选购标准，并关联透明标注数据状态的品牌档案。
+      </p>
+
+      <div style="margin-bottom:28px;">
+        <PromotionSlot slotKey="homeHeroFeatured" compact />
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:16px;">按使用场景进入专题推荐</h2>
+      <div class="grid-3" style="margin-bottom:40px;">
+        {scenarioCards.map((s) => (
+          <a href={`/recommend/${s.slug}/`} class="card card-hover" style="color:var(--text-primary);display:flex;flex-direction:column;gap:8px;">
+            <h3 style="margin:0;font-size:1.08rem;">{s.title}</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--text-secondary);flex:1;">{s.desc}</p>
+            <span style="font-size:0.85rem;font-weight:700;color:var(--brand-primary);">进入专题指南 →</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">当前收录品牌总览</h2>
+          <p class="section-desc">主推合作档案与系统演示样本均清晰标注状态。</p>
+        </div>
+        <a href="/compare/" class="btn btn-primary btn-sm">前往套餐对比计算器 →</a>
+      </div>
+
+      <div class="grid-3">
+        {BRANDS.map((brand) => (
+          <BrandCard brand={brand} />
+        ))}
+      </div>
+
+      <FAQ items={faqs} title="Clash 梯子选购常见问题" />
+    </div>
+  </section>
+</BaseLayout>

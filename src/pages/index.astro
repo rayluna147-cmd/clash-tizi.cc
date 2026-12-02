@@ -1,0 +1,624 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandCard from '@components/BrandCard.astro';
+import CompatibilityMatrix from '@components/CompatibilityMatrix.astro';
+import DataStatusBadge from '@components/DataStatusBadge.astro';
+import PromotionSlot from '@components/PromotionSlot.astro';
+import { BRANDS } from '@data/brands';
+import { PLANS } from '@data/plans';
+import { SITE } from '@data/site';
+import { getRankedEntries } from '@utils/ranking';
+import { BILLING_CYCLE_LABELS, calculatePlanMetrics, formatPrice, formatTraffic } from '@utils/pricing';
+import { getCollection } from 'astro:content';
+
+const monthlyRank = getRankedEntries('monthly');
+const yearlyRank = getRankedEntries('yearly');
+const lifetimeRank = getRankedEntries('lifetime');
+
+const allGuides = (await getCollection('guides', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const allNetwork = (await getCollection('network', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const allWiki = (await getCollection('wiki', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const latestArticles = [
+  ...allGuides.map((a) => ({ title: a.data.title, desc: a.data.description, href: `/guide/${a.id}/`, cat: '选购指南', date: a.data.pubDate })),
+  ...allNetwork.map((a) => ({ title: a.data.title, desc: a.data.description, href: `/network/${a.id}/`, cat: '线路指南', date: a.data.pubDate })),
+  ...allWiki.map((a) => ({ title: a.data.title, desc: a.data.description, href: `/wiki/${a.id}/`, cat: '知识百科', date: a.data.pubDate })),
+]
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+  .slice(0, 6);
+
+const hotKeywords = [
+  { label: '性价比 Clash 机场', href: '/recommend/value/' },
+  { label: '月付机场榜', href: '/ranking/monthly/' },
+  { label: '不限时流量包', href: '/ranking/lifetime/' },
+  { label: 'Mihomo 兼容', href: '/compatibility/mihomo/' },
+  { label: 'ChatGPT / AI 梯子', href: '/recommend/ai/' },
+  { label: 'IEPL vs IPLC', href: '/network/' },
+];
+
+const scenarios = [
+  { title: '新手 Clash 梯子', desc: '零门槛月付试错、支持一键导入的入门决策建议', href: '/recommend/beginner/', tag: '新手优先' },
+  { title: '性价比与低预算', desc: '标准化对比每 100GB 单位流量成本，避开高价陷阱', href: '/recommend/value/', tag: '高性价比' },
+  { title: '稳定专线线路', desc: '解析 IEPL/IPLC 专线与晚高峰高可用中转差异', href: '/recommend/stable/', tag: '晚高峰抗压' },
+  { title: 'ChatGPT / Claude / AI', desc: '原生落地与分流规则适配，降低 AI 账号风控概率', href: '/recommend/ai/', tag: 'AI 场景' },
+  { title: '多设备与大流量', desc: '兼顾电脑、手机、平板并发与 4K 流媒体大流量需求', href: '/recommend/multi-device/', tag: '多端并发' },
+  { title: '便宜入门与备用', desc: '10–30 元级轻量月付或不限时备用流量包组合策略', href: '/recommend/cheap/', tag: '低预算' },
+];
+
+const comparisonPreviewPlans = PLANS.filter((p) => p.priceCny !== null).slice(0, 6);
+---
+
+<BaseLayout
+  title={SITE.defaultTitle}
+  description={SITE.defaultDescription}
+  skipTitleSuffix={true}
+>
+  <!-- 1. Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badges">
+          <span class="badge badge-blue">Clash Tizi Navigator</span>
+          <span class="badge badge-cyan">数据透明 · 商业导航 · 订阅兼容</span>
+        </div>
+        <h1>Clash 梯子推荐与机场选择指南</h1>
+        <p class="hero-lead">
+          汇集机场品牌数据库、月付/年付/一次性套餐排行榜、单位流量成本计算器与 Mihomo / Clash Verge Rev 订阅兼容矩阵，帮你按真实需求理性决策，而非盲从广告软文。
+        </p>
+
+        <form action="/search/" method="get" class="hero-search" role="search">
+          <input
+            type="search"
+            name="q"
+            placeholder="搜索机场品牌、月付套餐、Mihomo 兼容、IEPL 线路..."
+            aria-label="全站搜索"
+          />
+          <button type="submit" class="btn btn-primary">站内搜索</button>
+        </form>
+
+        <div class="hot-tags">
+          <span class="hot-label">热门入口：</span>
+          {hotKeywords.map((kw) => (
+            <a href={kw.href} class="hot-tag">{kw.label}</a>
+          ))}
+        </div>
+
+        <div class="hero-ctas">
+          <a href="/recommend/" class="btn btn-primary">进入梯子推荐中心</a>
+          <a href="/ranking/" class="btn btn-secondary">查看机场排行榜</a>
+          <a href="/compare/" class="btn btn-outline">套餐对比计算器</a>
+        </div>
+      </div>
+
+      <div class="hero-visual card" aria-hidden="true">
+        <div class="visual-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="mono visual-title">clash-tizi.cc // 决策指标拓扑</span>
+        </div>
+        <svg viewBox="0 0 360 220" class="topology-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lineGrad" x1="0" y1="0" x2="360" y2="220" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563EB" />
+              <stop offset="100%" stop-color="#06B6D4" />
+            </linearGradient>
+          </defs>
+          <path d="M52 110 C115 110, 115 48, 180 48 C245 48, 245 110, 308 110" stroke="url(#lineGrad)" stroke-width="2.5" stroke-dasharray="5 4" />
+          <path d="M52 110 L308 110" stroke="#10B981" stroke-width="2.5" />
+          <path d="M52 110 C115 110, 115 172, 180 172 C245 172, 245 110, 308 110" stroke="#64748B" stroke-width="2" stroke-dasharray="4 4" />
+
+          <rect x="14" y="88" width="76" height="44" rx="10" fill="var(--bg-subtle)" stroke="#2563EB" stroke-width="2" />
+          <text x="52" y="108" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="700">Clash 客户端</text>
+          <text x="52" y="122" text-anchor="middle" fill="var(--text-muted)" font-size="9">Mihomo 内核</text>
+
+          <rect x="134" y="26" width="92" height="42" rx="10" fill="var(--bg-card)" stroke="#06B6D4" stroke-width="1.8" />
+          <text x="180" y="45" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="700">IEPL / 专线</text>
+          <text x="180" y="59" text-anchor="middle" fill="#06B6D4" font-size="9">低延迟 · 高稳定</text>
+
+          <rect x="134" y="89" width="92" height="42" rx="10" fill="var(--bg-card)" stroke="#10B981" stroke-width="1.8" />
+          <text x="180" y="108" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="700">BGP 中转</text>
+          <text x="180" y="122" text-anchor="middle" fill="#10B981" font-size="9">均衡性价比</text>
+
+          <rect x="134" y="150" width="92" height="42" rx="10" fill="var(--bg-card)" stroke="#64748B" stroke-width="1.5" />
+          <text x="180" y="169" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="700">按量 / 备用</text>
+          <text x="180" y="183" text-anchor="middle" fill="var(--text-muted)" font-size="9">不限时流量包</text>
+
+          <rect x="272" y="88" width="76" height="44" rx="10" fill="var(--bg-subtle)" stroke="#10B981" stroke-width="2" />
+          <text x="310" y="108" text-anchor="middle" fill="var(--text-primary)" font-size="11" font-weight="700">AI / 流媒体</text>
+          <text x="310" y="122" text-anchor="middle" fill="var(--text-muted)" font-size="9">原生分流落地</text>
+        </svg>
+        <div class="visual-stats">
+          <div>
+            <strong class="mono">{BRANDS.length}</strong>
+            <span>品牌档案结构</span>
+          </div>
+          <div>
+            <strong class="mono">{PLANS.length}</strong>
+            <span>套餐对比记录</span>
+          </div>
+          <div>
+            <strong class="mono">6 大</strong>
+            <span>独立维度榜单</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Transparency Banner -->
+  <div class="container" style="margin-top: 20px;">
+    <div class="notice-box notice-amber">
+      <strong>数据真实性声明：</strong>{SITE.dataTransparencyNotice}
+      <a href="/editorial-policy/" style="margin-left:8px;font-weight:700;">查看编辑与核验标准 →</a>
+    </div>
+  </div>
+
+  <!-- 2. Featured Brand Promotion Slot + Brand Showcase -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">热门推荐与品牌档案</h2>
+          <p class="section-desc">所有品牌均标注明确的数据来源与核验状态，主推合作位与演示样本清晰区分。</p>
+        </div>
+        <a href="/brands/" class="btn btn-secondary btn-sm">进入全部品牌数据库 →</a>
+      </div>
+
+      <div style="margin-bottom: 22px;">
+        <PromotionSlot slotKey="homeHeroFeatured" />
+      </div>
+
+      <div class="grid-3">
+        {BRANDS.slice(0, 6).map((brand) => (
+          <BrandCard brand={brand} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Three-Column Plan Rankings (Monthly / Yearly / Lifetime) -->
+  <section class="section" style="background: var(--bg-subtle); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">机场套餐三列排行榜（月付 / 年付 / 一次性）</h2>
+          <p class="section-desc">按计费周期独立排序，避免将「每月重置流量」与「一次性总流量」混为一谈。</p>
+        </div>
+        <a href="/ranking/" class="btn btn-primary btn-sm">查看完整 6 大榜单与评分标准 →</a>
+      </div>
+
+      <div class="grid-3">
+        <!-- Monthly -->
+        <div class="card rank-col">
+          <div class="rank-col-head">
+            <h3>月付机场榜</h3>
+            <a href="/ranking/monthly/" class="rank-more">全部 →</a>
+          </div>
+          <p class="rank-col-desc">新手试错首选，灵活控制周期风险。</p>
+          <ol class="rank-list">
+            {monthlyRank.map((entry) => (
+              <li>
+                <span class="rank-num">{entry.rank}</span>
+                <div class="rank-info">
+                  <a href={`/brands/${entry.brand.slug}/`} class="rank-brand">{entry.brand.brandName}</a>
+                  <span class="rank-sub mono">
+                    {entry.featuredPlan ? `${formatPrice(entry.featuredPlan.priceCny)} · ${formatTraffic(entry.featuredPlan.trafficGb, entry.featuredPlan.trafficCycle)}` : '待核验'}
+                  </span>
+                </div>
+                <span class="badge badge-blue mono">{entry.compositeScore}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <!-- Yearly -->
+        <div class="card rank-col">
+          <div class="rank-col-head">
+            <h3>年付机场榜</h3>
+            <a href="/ranking/yearly/" class="rank-more">全部 →</a>
+          </div>
+          <p class="rank-col-desc">对比年付折算月均成本，建议先月付体验后再年付。</p>
+          <ol class="rank-list">
+            {yearlyRank.map((entry) => (
+              <li>
+                <span class="rank-num">{entry.rank}</span>
+                <div class="rank-info">
+                  <a href={`/brands/${entry.brand.slug}/`} class="rank-brand">{entry.brand.brandName}</a>
+                  <span class="rank-sub mono">
+                    {entry.featuredPlan ? `${formatPrice(entry.featuredPlan.priceCny)}/年 · ${formatTraffic(entry.featuredPlan.trafficGb, entry.featuredPlan.trafficCycle)}` : '待核验'}
+                  </span>
+                </div>
+                <span class="badge badge-emerald mono">{entry.compositeScore}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <!-- Lifetime -->
+        <div class="card rank-col">
+          <div class="rank-col-head">
+            <h3>一次性 / 不限时榜</h3>
+            <a href="/ranking/lifetime/" class="rank-more">全部 →</a>
+          </div>
+          <p class="rank-col-desc">按总流量计费不月清，适合低频用户与备用线路。</p>
+          <ol class="rank-list">
+            {lifetimeRank.map((entry) => (
+              <li>
+                <span class="rank-num">{entry.rank}</span>
+                <div class="rank-info">
+                  <a href={`/brands/${entry.brand.slug}/`} class="rank-brand">{entry.brand.brandName}</a>
+                  <span class="rank-sub mono">
+                    {entry.featuredPlan ? `${formatPrice(entry.featuredPlan.priceCny)} · ${formatTraffic(entry.featuredPlan.trafficGb, entry.featuredPlan.trafficCycle)}` : '待核验'}
+                  </span>
+                </div>
+                <span class="badge badge-cyan mono">{entry.compositeScore}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Clash Compatibility Matrix Preview -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Clash 订阅兼容性中心</h2>
+          <p class="section-desc">严格区分客户端（Clash Verge Rev / FlClash）、内核（Mihomo）、订阅格式（Clash YAML）与代理协议。</p>
+        </div>
+        <a href="/compatibility/" class="btn btn-secondary btn-sm">查看完整兼容性资料 →</a>
+      </div>
+      <CompatibilityMatrix compact />
+    </div>
+  </section>
+
+  <!-- 5. Smart Plan Comparison Snapshot -->
+  <section class="section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">套餐成本智能对比速览</h2>
+          <p class="section-desc">自动换算月均花费与每 100GB 单位流量成本，前往对比工具可自由多选品牌与自定义预算计算。</p>
+        </div>
+        <a href="/compare/" class="btn btn-primary btn-sm">打开交互式对比与成本计算器 →</a>
+      </div>
+
+      <div class="table-scroll-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>品牌 / 套餐名称</th>
+              <th>数据状态</th>
+              <th>计费周期</th>
+              <th>套餐价格</th>
+              <th>流量与周期</th>
+              <th>月均折算</th>
+              <th>每 100GB 成本</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparisonPreviewPlans.map((plan) => {
+              const brand = BRANDS.find((b) => b.brandId === plan.brandId);
+              const m = calculatePlanMetrics(plan);
+              return (
+                <tr>
+                  <td>
+                    <a href={`/brands/${plan.brandSlug}/`} style="font-weight:700;color:var(--text-primary);">
+                      {brand?.brandName}
+                    </a>
+                    <div style="font-size:0.8rem;color:var(--text-muted);">{plan.planName}</div>
+                  </td>
+                  <td><DataStatusBadge status={plan.dataStatus} /></td>
+                  <td>{BILLING_CYCLE_LABELS[plan.billingCycle]}</td>
+                  <td class="mono" style="font-weight:700;">{formatPrice(plan.priceCny)}</td>
+                  <td class="mono">{formatTraffic(plan.trafficGb, plan.trafficCycle)}</td>
+                  <td class="mono">{m.monthlyEquivalent !== null ? `¥${m.monthlyEquivalent}/月` : '一次性买断'}</td>
+                  <td class="mono" style="font-weight:700;color:var(--brand-primary);">
+                    {m.costPer100Gb !== null ? `¥${m.costPer100Gb}` : '待核验'}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Scenario Selection Guides -->
+  <section class="section" style="background: var(--bg-subtle); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">按使用场景精准选购</h2>
+          <p class="section-desc">不同预算、设备数量与 AI/流媒体需求，对应的最优套餐周期与线路结构完全不同。</p>
+        </div>
+        <a href="/recommend/" class="btn btn-secondary btn-sm">全部场景推荐 →</a>
+      </div>
+      <div class="grid-3">
+        {scenarios.map((s) => (
+          <a href={s.href} class="card card-hover scenario-card">
+            <span class="badge badge-blue" style="align-self:flex-start;">{s.tag}</span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+            <span class="scenario-cta">查看选购方案 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Latest Guides, Network & Wiki Articles -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">最新深度选购指南与技术资料</h2>
+          <p class="section-desc">覆盖 Clash 订阅兼容性、BGP/IEPL/IPLC 线路科普、测速数据解读与套餐避坑方法。</p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <a href="/guide/" class="btn btn-secondary btn-sm">选购指南</a>
+          <a href="/network/" class="btn btn-secondary btn-sm">线路指南</a>
+          <a href="/wiki/" class="btn btn-secondary btn-sm">知识百科</a>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        {latestArticles.map((art) => (
+          <a href={art.href} class="card card-hover article-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="badge badge-neutral">{art.cat}</span>
+              <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">
+                {art.date.toISOString().slice(0, 10)}
+              </span>
+            </div>
+            <h3>{art.title}</h3>
+            <p>{art.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-section {
+    background: var(--bg-hero);
+    padding: 54px 0 46px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .hero-content h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+  }
+  .hero-lead {
+    margin: 0 0 22px;
+    font-size: 1.04rem;
+    color: var(--text-secondary);
+    max-width: 60ch;
+  }
+  .hero-search {
+    display: flex;
+    gap: 10px;
+    max-width: 560px;
+    margin-bottom: 14px;
+  }
+  .hero-search input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 0.94rem;
+  }
+  .hero-search input:focus {
+    outline: 2px solid var(--brand-primary);
+    border-color: var(--brand-primary);
+  }
+  .hot-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    font-size: 0.84rem;
+  }
+  .hot-label {
+    color: var(--text-muted);
+  }
+  .hot-tag {
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+  }
+  .hot-tag:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hero-visual {
+    padding: 18px;
+  }
+  .visual-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 12px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .dot.red { background: #ef4444; }
+  .dot.yellow { background: #f59e0b; }
+  .dot.green { background: #10b981; }
+  .visual-title {
+    margin-left: 8px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .topology-svg {
+    width: 100%;
+    height: auto;
+  }
+  .visual-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+  }
+  .visual-stats strong {
+    display: block;
+    font-size: 1.2rem;
+    color: var(--brand-primary);
+  }
+  .visual-stats span {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+  .rank-col-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .rank-col-head h3 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+  .rank-more {
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .rank-col-desc {
+    margin: 0 0 14px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .rank-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .rank-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+  }
+  .rank-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--brand-primary);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .rank-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .rank-brand {
+    display: block;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rank-sub {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .scenario-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-primary);
+  }
+  .scenario-card h3 {
+    margin: 4px 0 0;
+    font-size: 1.05rem;
+  }
+  .scenario-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+  .scenario-cta {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--brand-primary);
+    margin-top: 6px;
+  }
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-primary);
+  }
+  .article-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.04rem;
+    line-height: 1.4;
+  }
+  .article-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

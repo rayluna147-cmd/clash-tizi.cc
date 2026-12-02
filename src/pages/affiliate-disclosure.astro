@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout title="商业推广与联盟链接披露" description="Clash 梯子指南（clash-tizi.cc）关于商业推广链接、主推合作位与编辑独立性的透明披露声明。">
+  <section class="section-sm">
+    <div class="container" style="max-width:860px;">
+      <Breadcrumb items={[{ name: '推广披露', url: '/affiliate-disclosure/' }]} />
+      <h1 style="margin:0 0 14px;">商业推广与联盟链接披露</h1>
+      <div class="prose">
+        <p>{SITE.affiliateShortNotice}</p>
+        <h2>透明承诺</h2>
+        <ul>
+          <li><strong>外链属性规范</strong>：全站所有商业推广注册链接统一设置 <code>target="_blank" rel="nofollow sponsored noopener"</code>。</li>
+          <li><strong>推广位与编辑榜单分离</strong>：主推合作位使用独立组件与显式标签展示，不因佣金高低篡改客观编辑榜单排序。</li>
+          <li><strong>绝不虚构承诺</strong>：本站不会为任何合作品牌编造不存在的优惠码、虚构退款保障或夸大测速数据；未提供真实注册链接的品牌一律不编造虚假地址。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

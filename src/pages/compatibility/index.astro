@@ -1,0 +1,88 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import CompatibilityMatrix from '@components/CompatibilityMatrix.astro';
+import FAQ from '@components/FAQ.astro';
+import { COMPATIBILITY_TOPICS } from '@data/compatibility';
+
+const faqs = [
+  {
+    q: '客户端、代理内核、订阅格式和代理协议四者有什么区别？',
+    a: '客户端是用户直接操作的图形软件（如 Clash Verge Rev、FlClash）；内核是底层执行分流与协议解析的引擎（如 Mihomo）；订阅格式是机场下发节点列表的文件规范（如 Clash YAML）；代理协议则是客户端与服务器之间的传输加密协议（如 Trojan、VLESS-Reality、Hysteria2）。',
+  },
+  {
+    q: '为什么旧版 Clash 导入新机场订阅经常失败？',
+    a: '原版 Clash 内核已停止维护，无法解析 VLESS-Reality、Hysteria2、TUIC 等现代协议。改用基于 Mihomo 内核的 Clash Verge Rev 或 FlClash 即可兼容绝大多数新机场。',
+  },
+];
+---
+
+<BaseLayout
+  title="Clash 订阅兼容性中心：客户端、Mihomo 内核与协议支持矩阵"
+  description="专业解析 Clash 机场订阅兼容性，严格区分客户端（Clash Verge Rev / FlClash）、内核（Mihomo）、订阅格式（YAML）与代理协议（VLESS / Hysteria2 / Trojan）。"
+>
+  <section class="section-sm">
+    <div class="container">
+      <Breadcrumb items={[{ name: '订阅兼容', url: '/compatibility/' }]} />
+
+      <h1 style="margin:0 0 10px;font-size:clamp(1.7rem,2.8vw,2.3rem);">Clash 订阅兼容性中心</h1>
+      <p class="section-desc" style="max-width:76ch;margin-bottom:24px;">
+        选购 Clash 梯子时，不要将客户端、代理内核、订阅格式与传输协议混为一谈。下方矩阵与专题资料帮助你快速判断目标机场是否支持你的设备与第三方客户端。
+      </p>
+
+      <!-- 4-Layer Architecture Concept Cards -->
+      <div class="grid-4" style="margin-bottom:32px;">
+        <div class="card">
+          <span class="badge badge-blue">第 1 层：客户端</span>
+          <h2 style="margin:10px 0 6px;font-size:1.05rem;">图形界面软件</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">如 Clash Verge Rev、FlClash、CMFA、Stash，负责界面交互与订阅管理。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-cyan">第 2 层：代理内核</span>
+          <h2 style="margin:10px 0 6px;font-size:1.05rem;">底层解析引擎</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">现行主流为 Mihomo（原 Clash.Meta），决定能否解析新协议与高级规则。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-emerald">第 3 层：订阅格式</span>
+          <h2 style="margin:10px 0 6px;font-size:1.05rem;">配置文件规范</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">机场输出的 Clash YAML / Mihomo 配置或通用 Base64 节点链接。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">第 4 层：代理协议</span>
+          <h2 style="margin:10px 0 6px;font-size:1.05rem;">网络传输协议</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">Shadowsocks、Trojan、VMess、VLESS-Reality、Hysteria2 等。</p>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:14px;">品牌 × 客户端 × 协议兼容性矩阵</h2>
+      <div style="margin-bottom:36px;">
+        <CompatibilityMatrix />
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:14px;">客户端、内核与协议兼容专题</h2>
+      <div class="grid-3" style="margin-bottom:20px;">
+        {COMPATIBILITY_TOPICS.map((topic) => (
+          <a href={`/compatibility/${topic.slug}/`} class="card card-hover" style="color:var(--text-primary);display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <span class="badge badge-blue">{topic.category}</span>
+              <span class="badge badge-neutral">{topic.status}</span>
+            </div>
+            <h3 style="margin:4px 0 0;font-size:1.05rem;">{topic.name}</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);flex:1;">{topic.summary}</p>
+            <span style="font-size:0.84rem;font-weight:700;color:var(--brand-primary);">查看兼容详解 →</span>
+          </a>
+        ))}
+        <a href="/subscription/" class="card card-hover" style="color:var(--text-primary);display:flex;flex-direction:column;gap:8px;">
+          <span class="badge badge-emerald" style="align-self:flex-start;">订阅规范</span>
+          <h3 style="margin:4px 0 0;font-size:1.05rem;">Clash 订阅格式与第三方导入指南</h3>
+          <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);flex:1;">
+            对比 Clash YAML、Mihomo Meta 与通用订阅格式，以及为什么应优先选择支持第三方客户端导入的机场。
+          </p>
+          <span style="font-size:0.84rem;font-weight:700;color:var(--brand-primary);">查看订阅指南 →</span>
+        </a>
+      </div>
+
+      <FAQ items={faqs} title="Clash 订阅兼容常见问题" />
+    </div>
+  </section>
+</BaseLayout>

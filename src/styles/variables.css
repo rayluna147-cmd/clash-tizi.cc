@@ -1,0 +1,73 @@
+/* Clash Tizi Navigator Design System Variables */
+:root {
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-elevated: #ffffff;
+  --bg-hero: linear-gradient(135deg, #eff6ff 0%, #f8fafc 48%, #ecfeff 100%);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --brand-primary: #2563eb;
+  --brand-primary-hover: #1d4ed8;
+  --brand-primary-soft: #eff6ff;
+  --brand-cyan: #06b6d4;
+  --brand-cyan-soft: #ecfeff;
+  --brand-emerald: #10b981;
+  --brand-emerald-soft: #ecfdf5;
+  --brand-amber: #d97706;
+  --brand-amber-soft: #fffbeb;
+  --brand-rose: #e11d48;
+  --brand-rose-soft: #fff1f2;
+
+  --border-color: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 12px 30px rgba(37, 99, 235, 0.09);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  --font-sans: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  --container-max: 1240px;
+  --header-height: 68px;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0b1120;
+  --bg-card: #111827;
+  --bg-subtle: #1e293b;
+  --bg-elevated: #172033;
+  --bg-hero: linear-gradient(135deg, #0f172a 0%, #0b1120 50%, #082f49 100%);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --brand-primary: #3b82f6;
+  --brand-primary-hover: #60a5fa;
+  --brand-primary-soft: rgba(59, 130, 246, 0.14);
+  --brand-cyan: #22d3ee;
+  --brand-cyan-soft: rgba(34, 211, 238, 0.14);
+  --brand-emerald: #34d399;
+  --brand-emerald-soft: rgba(52, 211, 153, 0.14);
+  --brand-amber: #fbbf24;
+  --brand-amber-soft: rgba(251, 191, 36, 0.14);
+  --brand-rose: #fb7185;
+  --brand-rose-soft: rgba(251, 113, 133, 0.14);
+
+  --border-color: #1f2937;
+  --border-strong: #334155;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.45);
+}

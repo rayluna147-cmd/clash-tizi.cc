@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="全站搜索"
+  description="在 Clash 梯子指南（clash-tizi.cc）中检索机场品牌、套餐对比、Mihomo 兼容性资料、线路科普与选购指南。"
+  noindex={true}
+>
+  <section class="section-sm">
+    <div class="container" style="max-width:880px;">
+      <Breadcrumb items={[{ name: '全站搜索', url: '/search/' }]} />
+
+      <h1 style="margin:0 0 10px;">全站静态全文搜索</h1>
+      <p class="section-desc" style="margin-bottom:22px;">
+        由 Pagefind 提供离线静态索引，支持检索站内品牌档案、套餐指南、线路科普与兼容资料。
+      </p>
+
+      <div class="card">
+        <div id="search"></div>
+        <noscript>
+          <p>请启用 JavaScript 以使用静态全文搜索，或直接访问 <a href="/sitemap/">HTML 网站地图</a> 浏览全部页面。</p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof PagefindUI === 'undefined') {
+        const el = document.getElementById('search');
+        if (el) {
+          el.innerHTML = '<p style="color:var(--text-secondary);">本地开发模式下需先执行 <code>npm run build</code> 生成 Pagefind 索引文件。生产环境部署后将自动启用实时全文搜索。</p>';
+        }
+        return;
+      }
+      const ui = new PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        showImages: false,
+        translations: {
+          placeholder: '输入关键词，如：月付、Mihomo、IEPL、光速云...',
+          zero_results: '未找到与“[SEARCH_TERM]”相关的页面',
+          many_results: '共找到 [COUNT] 条相关结果',
+          one_result: '找到 1 条相关结果',
+        },
+      });
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q');
+      if (q) ui.triggerSearch(q);
+    });
+  </script>
+</BaseLayout>

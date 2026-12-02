@@ -1,0 +1,61 @@
+---
+import { getBreadcrumbSchema } from '@utils/schema';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+const fullItems: BreadcrumbItem[] = [{ name: '首页', url: '/' }, ...items];
+const schema = getBreadcrumbSchema(fullItems);
+---
+
+<nav class="breadcrumb" aria-label="面包屑导航">
+  <ol>
+    {fullItems.map((item, idx) => (
+      <li>
+        {idx < fullItems.length - 1 ? (
+          <>
+            <a href={item.url}>{item.name}</a>
+            <span class="sep" aria-hidden="true">/</span>
+          </>
+        ) : (
+          <span aria-current="page">{item.name}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+<style>
+  .breadcrumb {
+    margin-bottom: 18px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .breadcrumb ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .breadcrumb a {
+    color: var(--text-secondary);
+  }
+  .breadcrumb a:hover {
+    color: var(--brand-primary);
+  }
+  .sep {
+    margin-left: 6px;
+    opacity: 0.5;
+  }
+</style>
