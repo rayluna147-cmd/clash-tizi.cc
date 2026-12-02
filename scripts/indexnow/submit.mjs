@@ -20,9 +20,19 @@ const HOST = 'clash-tizi.cc';
 const ORIGIN = `https://${HOST}`;
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 
+function detectKeyFromPublic() {
+  const publicDir = path.resolve(__dirname, '../../public');
+  if (!fs.existsSync(publicDir)) return '';
+  for (const name of fs.readdirSync(publicDir)) {
+    const m = name.match(/^([0-9a-f]{32})\.txt$/i);
+    if (m) return m[1];
+  }
+  return '';
+}
+
 function parseArgs(argv) {
   const opts = {
-    key: process.env.INDEXNOW_KEY || '',
+    key: process.env.INDEXNOW_KEY || detectKeyFromPublic(),
     file: '',
     dryRun: false,
     urls: [],
