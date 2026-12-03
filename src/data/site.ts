@@ -10,7 +10,7 @@ export const SITE = {
     'Clash 梯子指南提供机场推荐、品牌排行榜、套餐价格对比、Clash 订阅兼容性资料及线路知识，帮助用户了解不同机场服务的特点，选择适合自己的订阅方案。',
   language: 'zh-CN',
   locale: 'zh_CN',
-  updatedAt: '2026-12-02',
+  updatedAt: '2026-12-03',
   contactEmail: 'contact@clash-tizi.cc',
   editorialTeam: 'Clash 梯子指南编辑部',
   affiliateShortNotice:
