@@ -10,6 +10,7 @@ interface Props {
   noindex?: boolean;
   skipTitleSuffix?: boolean;
   ogType?: 'website' | 'article';
+  ogImage?: string;
   pubDate?: Date | string;
   updatedDate?: Date | string;
   schemas?: Record<string, unknown>[];
@@ -22,6 +23,7 @@ const {
   noindex = false,
   skipTitleSuffix = false,
   ogType = 'website',
+  ogImage = SITE.ogImage,
   pubDate,
   updatedDate,
   schemas = [],
@@ -54,11 +56,13 @@ const allSchemas = [
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImage} />
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
 
 {pubDate && <meta property="article:published_time" content={new Date(pubDate).toISOString()} />}
 {updatedDate && <meta property="article:modified_time" content={new Date(updatedDate).toISOString()} />}

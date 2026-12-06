@@ -4,6 +4,7 @@ import BrandCard from '@components/BrandCard.astro';
 import CompatibilityMatrix from '@components/CompatibilityMatrix.astro';
 import DataStatusBadge from '@components/DataStatusBadge.astro';
 import PromotionSlot from '@components/PromotionSlot.astro';
+import FAQ from '@components/FAQ.astro';
 import { BRANDS } from '@data/brands';
 import { PLANS } from '@data/plans';
 import { SITE } from '@data/site';
@@ -52,6 +53,21 @@ const scenarios = [
 ];
 
 const comparisonPreviewPlans = PLANS.filter((p) => p.priceCny !== null).slice(0, 6);
+
+const homeFaqs = [
+  {
+    q: '2026 机场推荐应该优先看哪些指标，才能避开踩坑？',
+    a: '优先核对四项硬指标：折前月付价格与每 100GB 实际成本、每月重置流量是否匹配自身真实消耗、是否原生支持 Clash YAML / Mihomo 第三方客户端导入，以及本地宽带在 20:00–23:30 晚高峰的实际连通表现。',
+  },
+  {
+    q: '稳定机场和性价比机场怎么选？新手应该买月付还是年付？',
+    a: '新手一律建议先从月付试错起步（如 15–18 元档位），先验货再决定是否长期续费。高频办公、写代码或重度使用 AI 可优先选 100GB–120GB 月付主力，轻度查阅或备用容灾可选 15 元轻量月付。',
+  },
+  {
+    q: '支持 Clash 的机场能在小火箭（Shadowrocket）、Windows、Mac 和 Android 上共用吗？',
+    a: '绝大多数提供标准 Clash / Mihomo 订阅的机场都支持跨平台使用：Windows / macOS / Linux 推荐 Clash Verge Rev 或 FlClash，Android 可用 FlClash / CMFA，iOS 可用 Shadowrocket（小火箭）或 Stash。',
+  },
+];
 ---
 
 <BaseLayout
@@ -64,12 +80,12 @@ const comparisonPreviewPlans = PLANS.filter((p) => p.priceCny !== null).slice(0,
     <div class="container hero-grid">
       <div class="hero-content">
         <div class="hero-badges">
-          <span class="badge badge-blue">Clash Tizi Navigator</span>
-          <span class="badge badge-cyan">数据透明 · 商业导航 · 订阅兼容</span>
+          <span class="badge badge-blue">2026 机场推荐指南</span>
+          <span class="badge badge-cyan">数据透明 · 品牌评测 · 订阅兼容</span>
         </div>
-        <h1>Clash 梯子推荐与机场选择指南</h1>
+        <h1>机场推荐：2026稳定机场、性价比机场与选择指南</h1>
         <p class="hero-lead">
-          汇集机场品牌数据库、月付/年付/一次性套餐排行榜、单位流量成本计算器与 Mihomo / Clash Verge Rev 订阅兼容矩阵，帮你按真实需求理性决策，而非盲从广告软文。
+          面向中文用户的 2026 机场推荐指南，汇集稳定机场选择与性价比机场品牌评测、机场套餐对比、线路类型分析及 Clash / Mihomo / 小火箭多平台客户端兼容知识，帮你用真实账本和透明数据理性选型。
         </p>
 
         <form action="/search/" method="get" class="hero-search" role="search">
@@ -165,8 +181,8 @@ const comparisonPreviewPlans = PLANS.filter((p) => p.priceCny !== null).slice(0,
     <div class="container">
       <div class="section-header">
         <div>
-          <h2 class="section-title">热门推荐与品牌档案</h2>
-          <p class="section-desc">所有品牌均标注明确的数据来源与核验状态，主推合作位与演示样本清晰区分。</p>
+          <h2 class="section-title">2026机场推荐与品牌选择指南</h2>
+          <p class="section-desc">收录 6 大在榜机场真实折前月付报价、每月重置流量与专属优惠码，主推合作位与客观评分清晰区分。</p>
         </div>
         <a href="/brands/" class="btn btn-secondary btn-sm">进入全部品牌数据库 →</a>
       </div>
@@ -188,8 +204,8 @@ const comparisonPreviewPlans = PLANS.filter((p) => p.priceCny !== null).slice(0,
     <div class="container">
       <div class="section-header">
         <div>
-          <h2 class="section-title">机场套餐三列排行榜（月付 / 年付 / 一次性）</h2>
-          <p class="section-desc">按计费周期独立排序，避免将「每月重置流量」与「一次性总流量」混为一谈。</p>
+          <h2 class="section-title">机场套餐价格与流量怎么比较？（月付 / 年付 / 一次性）</h2>
+          <p class="section-desc">按计费周期独立排序，严格区分「每月重置流量」与「一次性总流量」，避免账面流量误导。</p>
         </div>
         <a href="/ranking/" class="btn btn-primary btn-sm">查看完整 6 大榜单与评分标准 →</a>
       </div>
@@ -272,8 +288,8 @@ const comparisonPreviewPlans = PLANS.filter((p) => p.priceCny !== null).slice(0,
     <div class="container">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Clash 订阅兼容性中心</h2>
-          <p class="section-desc">严格区分客户端（Clash Verge Rev / FlClash）、内核（Mihomo）、订阅格式（Clash YAML）与代理协议。</p>
+          <h2 class="section-title">Clash、小火箭与各平台客户端指南</h2>
+          <p class="section-desc">涵盖 Windows / macOS / Linux / Android / iOS 客户端兼容知识，严格区分客户端（Clash Verge Rev / FlClash / Shadowrocket）、Mihomo 内核、YAML 订阅格式与代理协议。</p>
         </div>
         <a href="/compatibility/" class="btn btn-secondary btn-sm">查看完整兼容性资料 →</a>
       </div>
@@ -339,8 +355,8 @@ const comparisonPreviewPlans = PLANS.filter((p) => p.priceCny !== null).slice(0,
     <div class="container">
       <div class="section-header">
         <div>
-          <h2 class="section-title">按使用场景精准选购</h2>
-          <p class="section-desc">不同预算、设备数量与 AI/流媒体需求，对应的最优套餐周期与线路结构完全不同。</p>
+          <h2 class="section-title">性价比机场与稳定机场应该如何选择？</h2>
+          <p class="section-desc">结合不同机场线路类型（BGP 中转、IEPL/IPLC 专线、直连）与真实月流量消耗，按 6 大场景快速匹配合适方案。</p>
         </div>
         <a href="/recommend/" class="btn btn-secondary btn-sm">全部场景推荐 →</a>
       </div>
@@ -362,10 +378,11 @@ const comparisonPreviewPlans = PLANS.filter((p) => p.priceCny !== null).slice(0,
     <div class="container">
       <div class="section-header">
         <div>
-          <h2 class="section-title">最新深度选购指南与技术资料</h2>
-          <p class="section-desc">覆盖 Clash 订阅兼容性、BGP/IEPL/IPLC 线路科普、测速数据解读与套餐避坑方法。</p>
+          <h2 class="section-title">机场品牌评测、线路类型分析与最新指南</h2>
+          <p class="section-desc">覆盖 2026 稳定机场选择标准、BGP/IEPL/IPLC 线路科普、ChatGPT/Claude 防风控分流与套餐避坑方法。</p>
         </div>
         <div style="display:flex;gap:10px;">
+          <a href="/reviews/" class="btn btn-secondary btn-sm">品牌评测</a>
           <a href="/guide/" class="btn btn-secondary btn-sm">选购指南</a>
           <a href="/network/" class="btn btn-secondary btn-sm">线路指南</a>
           <a href="/wiki/" class="btn btn-secondary btn-sm">知识百科</a>
@@ -386,6 +403,8 @@ const comparisonPreviewPlans = PLANS.filter((p) => p.priceCny !== null).slice(0,
           </a>
         ))}
       </div>
+
+      <FAQ items={homeFaqs} title="机场推荐常见问题" />
     </div>
   </section>
 </BaseLayout>

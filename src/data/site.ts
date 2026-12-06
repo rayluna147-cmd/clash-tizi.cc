@@ -5,12 +5,13 @@ export const SITE = {
   englishName: 'Clash Tizi',
   shortName: 'Clash 梯子',
   tagline: '中文 Clash 梯子推荐、机场品牌数据库、套餐对比与订阅兼容导航平台',
-  defaultTitle: 'Clash 梯子推荐与机场排行榜｜品牌评测、套餐对比及订阅兼容指南',
+  defaultTitle: '机场推荐｜2026稳定机场、性价比机场与选择指南 - Clash 梯子指南',
   defaultDescription:
-    'Clash 梯子指南提供机场推荐、品牌排行榜、套餐价格对比、Clash 订阅兼容性资料及线路知识，帮助用户了解不同机场服务的特点，选择适合自己的订阅方案。',
+    '2026机场推荐指南，整理稳定机场与性价比机场品牌评测、月付套餐价格、流量规则、线路类型与客户端兼容信息，涵盖Clash Verge Rev、Mihomo、FlClash及多平台订阅导入，帮助用户客观比较不同机场品牌的特点与适用场景。',
+  ogImage: 'https://clash-tizi.cc/og-cover.svg',
   language: 'zh-CN',
   locale: 'zh_CN',
-  updatedAt: '2026-12-03',
+  updatedAt: '2026-12-06',
   contactEmail: 'contact@clash-tizi.cc',
   editorialTeam: 'Clash 梯子指南编辑部',
   affiliateShortNotice:
