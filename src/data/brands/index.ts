@@ -10,9 +10,9 @@ export const BRANDS: Brand[] = [
     accentColor: '#2563EB',
     introduction:
       '本站综合榜单第 1 名。打折前月付 ¥18 即可拿到每月 120GB 重置流量，折合每 100GB 仅 ¥15，在 6 家入库品牌中单位流量性价比最高，配合优惠码 GNT80 进一步降低月度门槛，适合新手入门、日常主力与高频查资料/AI 场景。',
-    registrationUrl: 'https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY',
-    promotionUrl: 'https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY',
-    officialWebsite: 'https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY',
+    registrationUrl: 'https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu',
+    promotionUrl: 'https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu',
+    officialWebsite: 'https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu',
     isFeaturedPromo: true,
     promoTag: '综合第 1 · 优惠码 GNT80',
     operationInfo: '由站长提供最新注册入口、入门月付报价（折前 ¥18 / 120GB）与专属优惠码 GNT80。',
@@ -51,9 +51,14 @@ export const BRANDS: Brand[] = [
     },
     sourceType: 'brand_provided',
     sourceReference: '2026-12-02 站长提供真实报价、优惠码与注册链接',
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-27',
     dataStatus: 'brand_provided',
     updateLogs: [
+      {
+        date: '2026-12-27',
+        summary: '更新光年梯官方注册跳转链接至最新地址（优惠码 GNT80 不变）。',
+        source: '站长核验更新',
+      },
       {
         date: '2026-12-02',
         summary: '入库光年梯真实月付报价（折前 ¥18 / 每月 120GB）、优惠码 GNT80 及注册入口，综合排名第 1。',

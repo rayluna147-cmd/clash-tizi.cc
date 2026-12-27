@@ -115,7 +115,7 @@ prepend-rules:
 ### 三套拿来就能抄的实战方案
 
 1. **主力省心方案（程序员 / 每日高频 AI + 偶尔看视频）**：
-   直接从第 1 名 <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯官网注册入口</a> 选折前 ¥18/120G 月付（结账输入优惠码 `GNT80` 核验折后实付价），或者对比第 2 名 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云官网注册入口</a>（折前 ¥18/100G，优惠码 `JLY888`）。多花 ¥3 就能把流量从 50G 翻倍到 100G–120G，月底完全不用盯着流量条焦虑。详细对比可看 [光年梯深度评测](/reviews/guangnianti-review/) 和 [极连云深度评测](/reviews/jilianyun-review/)。
+   直接从第 1 名 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯官网注册入口</a> 选折前 ¥18/120G 月付（结账输入优惠码 `GNT80` 核验折后实付价），或者对比第 2 名 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云官网注册入口</a>（折前 ¥18/100G，优惠码 `JLY888`）。多花 ¥3 就能把流量从 50G 翻倍到 100G–120G，月底完全不用盯着流量条焦虑。详细对比可看 [光年梯深度评测](/reviews/guangnianti-review/) 和 [极连云深度评测](/reviews/jilianyun-review/)。
 2. **极简省钱方案（学生党 / 纯文字用 ChatGPT、Claude、查论文）**：
    如果你很确定自己不用梯子看 4K 视频，只聊 AI 和刷网页，先从第 3 名 <a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="nofollow sponsored noopener">快狸官网注册入口</a>（优惠码 `kl888`）或第 4 名 <a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="nofollow sponsored noopener">速界官网注册入口</a>（优惠码 `sujie888`）买一个月 ¥15 档试水；如果平时用量总卡在 55GB 上下，也可以把第 6 名 <a href="https://everett7623.kosingaff.com/#/?code=4PQnpXx6" target="_blank" rel="nofollow sponsored noopener">可信云官网注册入口</a>（折前 ¥15/60G，优惠码 `kxy80`）放进对比清单。
 3. **工作刚需容灾方案（绝对不能在赶 Deadline 时断连）**：

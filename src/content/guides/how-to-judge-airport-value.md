@@ -130,7 +130,7 @@ $$100 \div 3 \approx 33.3\text{ GB}$$
 
 | 排名 | 品牌名称 | 折前月付 | 流量类型与月额度 | 折前每 100GB 单价 | 专属优惠码（结账页核验折扣） | 注册与核验入口 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 第 1 | **光年梯** | ¥18 / 月 | 每月重置 120GB | **¥15.0 / 100GB** | `GNT80` | <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">前往光年梯官网</a> |
+| 第 1 | **光年梯** | ¥18 / 月 | 每月重置 120GB | **¥15.0 / 100GB** | `GNT80` | <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">前往光年梯官网</a> |
 | 第 2 | **极连云** | ¥18 / 月 | 每月重置 100GB | **¥18.0 / 100GB** | `JLY888` | <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">前往极连云官网</a> |
 | 第 3 | **快狸** | ¥15 / 月 | 每月重置 50GB | **¥30.0 / 100GB** | `kl888` | <a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="nofollow sponsored noopener">前往快狸官网</a> |
 | 第 4 | **速界** | ¥15 / 月 | 每月重置 50GB | **¥30.0 / 100GB** | `sujie888` | <a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="nofollow sponsored noopener">前往速界官网</a> |
@@ -183,7 +183,7 @@ $$100 \div 3 \approx 33.3\text{ GB}$$
 - **条件一：优惠码核验后的真实实付差价**。在结账页填入 `xk808` 之后，折后月付和 ¥18 档位叠加优惠码后的差距究竟还剩几块钱？必须以结账页实付金额重算一次，不能只看折前标价下结论。
 - **条件二：特定宽带环境下的稳定性溢价**。如果你用的是跨网调度比较严苛的宽带（比如部分地区的校园网、广电宽带或晚高峰出海抖动大的移动线路），有时候多花几块钱，换来某一家在自己本地晚高峰掉包更少、SSH 不断线、AI 对话不频繁报错，对靠网络吃饭的远程办公族或开发者来说，每个月多付一杯豆浆的钱换少生几次气，账是算得过来的。
 
-反过来讲，如果你用的是常规电信/联通家用宽带，对价格比较敏感，那从账面性价比最高的第一梯队（<a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯</a>、<a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>）起步做月付实测，显然是容错率最高的选择。你也可以直接打开本站的 [套餐智能对比与成本计算器](/compare/)，把几家套餐放一起动态核对。
+反过来讲，如果你用的是常规电信/联通家用宽带，对价格比较敏感，那从账面性价比最高的第一梯队（<a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯</a>、<a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>）起步做月付实测，显然是容错率最高的选择。你也可以直接打开本站的 [套餐智能对比与成本计算器](/compare/)，把几家套餐放一起动态核对。
 
 ---
 
@@ -313,12 +313,12 @@ $$100 \div 3 \approx 33.3\text{ GB}$$
 ### 场景一：月耗 20GB–50GB 的轻度查资料 / 学术 / 纯 AI 用户
 平时主要在电脑上查文献、读文档、用 AI 工具、收发邮件，很少拿梯子刷长视频。
 - **选档逻辑**：没必要为用不完的大流量买单，把绝对月支出压低是首要目标。
-- **参考方向**：可以先看折前 ¥15/月 档位的 <a href="https://everett7623.kosingaff.com/#/?code=4PQnpXx6" target="_blank" rel="nofollow sponsored noopener">可信云</a>（60GB，优惠码 `kxy80`）、<a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="nofollow sponsored noopener">快狸</a>（50GB，优惠码 `kl888`）或 <a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="nofollow sponsored noopener">速界</a>（50GB，优惠码 `sujie888`）。如果你偶尔也会看点 1080P 视频、不想月底算计着过日子，多加 3 块钱直接上折前 ¥18/月、120GB 的 <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（优惠码 `GNT80`）会更省心。
+- **参考方向**：可以先看折前 ¥15/月 档位的 <a href="https://everett7623.kosingaff.com/#/?code=4PQnpXx6" target="_blank" rel="nofollow sponsored noopener">可信云</a>（60GB，优惠码 `kxy80`）、<a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="nofollow sponsored noopener">快狸</a>（50GB，优惠码 `kl888`）或 <a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="nofollow sponsored noopener">速界</a>（50GB，优惠码 `sujie888`）。如果你偶尔也会看点 1080P 视频、不想月底算计着过日子，多加 3 块钱直接上折前 ¥18/月、120GB 的 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（优惠码 `GNT80`）会更省心。
 
 ### 场景二：月耗 60GB–120GB 的常规主力用户（上班族 / 程序员 / 高校学生）
 这是人数最多的群体：白天查资料、写代码、跑 AI 工作流，晚上看一会儿 1080P 视频、刷刷社交媒体，手机和电脑双端切换。
 - **选档逻辑**：这个区间最忌讳买 50GB 套餐（月中就会流量告急，临时买流量包单价极贵），也完全没必要花 ¥40–¥60 去买 500GB 套餐。100GB–120GB 就是最舒服的甜点区。
-- **参考方向**：首选把 <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/120GB，优惠码 `GNT80`）和 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（折前 ¥18/100GB，优惠码 `JLY888`）拉出来对比。如果对特定线路有偏好或本地宽带实测表现更契合，也可以把 <a href="https://wep.edgenovaaff.com/#/?code=4wmwcLDL" target="_blank" rel="nofollow sponsored noopener">边缘节点</a>（折前 ¥25/100GB，优惠码 `xk808`）纳入月付对比范围。
+- **参考方向**：首选把 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/120GB，优惠码 `GNT80`）和 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（折前 ¥18/100GB，优惠码 `JLY888`）拉出来对比。如果对特定线路有偏好或本地宽带实测表现更契合，也可以把 <a href="https://wep.edgenovaaff.com/#/?code=4wmwcLDL" target="_blank" rel="nofollow sponsored noopener">边缘节点</a>（折前 ¥25/100GB，优惠码 `xk808`）纳入月付对比范围。
 
 ### 场景三：月耗 150GB+ 的 4K 流媒体 / 重度下载用户
 每天晚上都要在电视或大屏显示器上看 4K 视频，或者经常通过代理拉取大型模型与开发镜像。

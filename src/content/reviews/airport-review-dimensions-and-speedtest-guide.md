@@ -306,7 +306,7 @@ sources:
 
 | 排名 | 品牌名称 | 折前月付 | 流量类型与月额度 | 折前每 100GB 单价 | 专属优惠码（结账页核验） | 官方注册与核验入口 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 第 1 | **光年梯** | ¥18 / 月 | 每月重置 120GB | **¥15.0 / 100GB** | `GNT80` | <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">前往光年梯官网</a> |
+| 第 1 | **光年梯** | ¥18 / 月 | 每月重置 120GB | **¥15.0 / 100GB** | `GNT80` | <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">前往光年梯官网</a> |
 | 第 2 | **极连云** | ¥18 / 月 | 每月重置 100GB | **¥18.0 / 100GB** | `JLY888` | <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">前往极连云官网</a> |
 | 第 3 | **快狸** | ¥15 / 月 | 每月重置 50GB | **¥30.0 / 100GB** | `kl888` | <a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="nofollow sponsored noopener">前往快狸官网</a> |
 | 第 4 | **速界** | ¥15 / 月 | 每月重置 50GB | **¥30.0 / 100GB** | `sujie888` | <a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="nofollow sponsored noopener">前往速界官网</a> |
@@ -316,7 +316,7 @@ sources:
 拿到这张真实账单，你可以按自己的宽带和预算，直接采用「**单点先测**」或「**双品牌晚高峰交叉对比**」两种务实策略：
 
 ### 策略 A：常规主力用户（优先测 ¥18 甜点档，兼顾流量余量与试错成本）
-如果你平时一个月要用 60GB–120GB，想直接找一条能当日常主力的线，最顺手的起点就是把排名第 1 的 <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18 / 120GB，优惠码 `GNT80`）和第 2 的 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（折前 ¥18 / 100GB，优惠码 `JLY888`）放进第一轮实测。
+如果你平时一个月要用 60GB–120GB，想直接找一条能当日常主力的线，最顺手的起点就是把排名第 1 的 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18 / 120GB，优惠码 `GNT80`）和第 2 的 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（折前 ¥18 / 100GB，优惠码 `JLY888`）放进第一轮实测。
 - 账面逻辑很透明：两家折前标价都是 ¥18/月，光年梯多给 20GB（折前 ¥15/100GB vs ¥18/100GB），单位流量性价比排在全站第一；
 - 实测逻辑更务实：如果你不想单押一家，甚至可以同一个月各开一个月付（叠加各自优惠码后两家合计也不到一顿外卖钱），在自家宽带晚高峰连续三天跑一遍上面的 15 分钟体检。哪家在你们家电信/联通/移动宽带上更稳、AI 报错更少、4K 拖动更快，下个月就把谁留作长期主力，另一家随时停续，零心理负担。
 

@@ -31,7 +31,7 @@ faqs:
     a: "任何共享机场的落地 IP 都可能面临动态风控。实操中不要开启自动负载均衡，而是手动锁定一个稳定地区节点长期使用，避免短时间跨大洲切换出口，可以大幅减少人机验证和账号异常提示。"
 sources:
   - label: "光年梯官方注册入口（含推广合作参数）"
-    url: "https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY"
+    url: "https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu"
     note: "2026-12-02 核验入库，优惠码 GNT80"
   - label: "Clash 梯子指南 - 编辑与评分政策"
     url: "https://clash-tizi.cc/editorial-policy/"
@@ -48,7 +48,7 @@ sources:
 - **基础月付标价（打折前）**：¥18 / 月
 - **流量机制**：每月 120GB 重置流量（`monthly_reset`，折合打折前约 ¥15 / 100GB）
 - **专属优惠码**：`GNT80`（结账时输入，具体折后实付价以实际下单页为准）
-- **官方注册入口**：<a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">前往光年梯官网核验最新套餐与折后价（推广链接）</a>
+- **官方注册入口**：<a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">前往光年梯官网核验最新套餐与折后价（推广链接）</a>
 
 ---
 
@@ -175,7 +175,7 @@ sources:
 
 ### 下单前 3 分钟必查动作
 
-1. 点击 <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯官方注册入口（推广链接）</a> 注册账号，**第一单只选最短周期的月付入门档（折前 ¥18 / 120GB）**，哪怕页面上有诱人的年付折扣也先别碰；
+1. 点击 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯官方注册入口（推广链接）</a> 注册账号，**第一单只选最短周期的月付入门档（折前 ¥18 / 120GB）**，哪怕页面上有诱人的年付折扣也先别碰；
 2. 结账页面务必输入优惠码 **`GNT80`** 并点击验证，亲眼确认折后实付价格没问题再付款；
 3. 付款前后顺手在官网面板公告和套餐说明里核对三项细则：**节点倍率说明**（有没有 1.5x/2x 高倍率节点）、**同时在线设备数上限**、以及**流量重置日与审计限制规则**（比如是否屏蔽 BT/P2P 或特定邮箱端口）。
 
@@ -359,7 +359,7 @@ sources:
 如果你正在 6 家品牌里挑花眼，不知道第一单该从谁试起，我的建议很直接：
 
 1. **优先从光年梯起步**：在全站真实报价里，打折前 ¥18 给到每月 120GB 重置流量（约 ¥15/100GB）是实打实的第一梯队性价比，既避开了 50GB 的月底焦虑，又没把月付门槛抬高到 25 元以上。
-2. **记得用优惠码，但只买月付**：通过 <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯官方入口（推广链接）</a> 下单时，在结账页输入 **`GNT80`** 核验折后实付价；先按上面的三天晚高峰清单跑满实测，确认跟你家宽带脾气相投再谈续费。
+2. **记得用优惠码，但只买月付**：通过 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯官方入口（推广链接）</a> 下单时，在结账页输入 **`GNT80`** 核验折后实付价；先按上面的三天晚高峰清单跑满实测，确认跟你家宽带脾气相投再谈续费。
 3. **配合现代客户端做好分流**：去 GitHub 官方仓库下载 Clash Verge Rev 或 FlClash，导入订阅后死锁在规则（Rule）模式，顺手配好 Android 分应用排除和定期扫一眼连接面板，这 120GB 足够陪你舒舒服服过完一整个月。
 
 想看更多横向对比？你也可以顺手翻一下排在紧随其后的 [极连云深度评测](/reviews/jilianyun-review/)，或者回到 [全站品牌总览与实时比价表](/brands/) 自己按需筛选。

@@ -177,7 +177,7 @@ sources:
 
 | 综合排名 | 品牌名称 | 折前月付价格 | 每月重置流量 | 折前每 100GB 单价 | 专属优惠码 | 官方注册入口 | 品牌档案 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **第 1 名** | **光年梯** | ¥18 / 月 | 120GB / 月 | **¥15 / 100GB** | `GNT80` | <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯官网入口</a> | [查看档案](/brands/guangnianti/) |
+| **第 1 名** | **光年梯** | ¥18 / 月 | 120GB / 月 | **¥15 / 100GB** | `GNT80` | <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯官网入口</a> | [查看档案](/brands/guangnianti/) |
 | **第 2 名** | **极连云** | ¥18 / 月 | 100GB / 月 | **¥18 / 100GB** | `JLY888` | <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云官网入口</a> | [查看档案](/brands/jilianyun/) |
 | **第 3 名** | **快狸** | ¥15 / 月 | 50GB / 月 | **¥30 / 100GB** | `kl888` | <a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="nofollow sponsored noopener">快狸官网入口</a> | [查看档案](/brands/kuaili/) |
 | **第 4 名** | **速界** | ¥15 / 月 | 50GB / 月 | **¥30 / 100GB** | `sujie888` | <a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="nofollow sponsored noopener">速界官网入口</a> | [查看档案](/brands/sujie/) |
@@ -190,7 +190,7 @@ sources:
 
 为什么综合榜单的前两名都落在折前 ¥18 这个价位？因为对绝大多数普通用户来说，**100GB 到 120GB 的月流量**刚好卡在“日常放开用不焦虑、也不会大面积浪费”的甜点区。
 
-- **光年梯（综合第 1）**：折前 ¥18/月直接给到 **120GB/月**，换算下来折前每 100GB 只要 **¥15**，是目前 6 家在榜品牌里单位流量性价比最高的一家。相比同为 ¥18 的 100GB 档位，它平白多出 20GB 的缓冲余量——别小看这 20GB，平时多看几集 1080P 视频、多拉几个 Docker 镜像或者月底多刷几天社交媒体，这 20GB 刚好能让你安稳撑到下月重置。结账时填上专属优惠码 `GNT80`，还能进一步核验折后实付价。如果你是第一次买 Clash 机场，不想做复杂选择题，先从 <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯</a> 月付起手试错，是最稳妥的主力入口。
+- **光年梯（综合第 1）**：折前 ¥18/月直接给到 **120GB/月**，换算下来折前每 100GB 只要 **¥15**，是目前 6 家在榜品牌里单位流量性价比最高的一家。相比同为 ¥18 的 100GB 档位，它平白多出 20GB 的缓冲余量——别小看这 20GB，平时多看几集 1080P 视频、多拉几个 Docker 镜像或者月底多刷几天社交媒体，这 20GB 刚好能让你安稳撑到下月重置。结账时填上专属优惠码 `GNT80`，还能进一步核验折后实付价。如果你是第一次买 Clash 机场，不想做复杂选择题，先从 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯</a> 月付起手试错，是最稳妥的主力入口。
 - **极连云（综合第 2）**：同样是折前 ¥18/月，给到 **100GB/月**（折前 ¥18/100GB），配合优惠码 `JLY888`。虽然比光年梯少了 20GB 基础额度，但放在整个 100GB 梯队里看，它比边缘节点的折前 ¥25/100GB 每月直接便宜了 ¥7。极连云最适合两类人：一类是本身对 100GB 额度很满足、想多测试一家不同节点池表现的上班族和学生党；另一类是已经买了光年梯做主力，想在同价位找第二家做轮换或灾备对比的老手。你可以直接通过 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云官网入口</a> 核对最新线路与折后价格。
 
 ### 3. ¥15 轻量入门与备用档：快狸（第 3）、速界（第 4）与可信云（第 6）
@@ -375,7 +375,7 @@ sources:
 
 1. **先装好客户端**：Windows / macOS 装 **Clash Verge Rev** 或 **FlClash**；Android 装 **FlClash** 或 **CMFA**；iOS 备好 **Shadowrocket** 或 **Stash**；
 2. **选定第一家月付试错机场**：
-   - 想一步到位当日常主力：优先看榜单第 1 的 <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/月、120GB，结账填优惠码 `GNT80`）或第 2 的 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（折前 ¥18/月、100GB，优惠码 `JLY888`）；
+   - 想一步到位当日常主力：优先看榜单第 1 的 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/月、120GB，结账填优惠码 `GNT80`）或第 2 的 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（折前 ¥18/月、100GB，优惠码 `JLY888`）；
    - 纯轻度查资料或找第二条备用线：看第 3 的 <a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="nofollow sponsored noopener">快狸</a>（折前 ¥15/月、50GB，优惠码 `kl888`）、第 4 的 <a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="nofollow sponsored noopener">速界</a>（折前 ¥15/月、50GB，优惠码 `sujie888`）或第 6 的 <a href="https://everett7623.kosingaff.com/#/?code=4PQnpXx6" target="_blank" rel="nofollow sponsored noopener">可信云</a>（折前 ¥15/月、60GB，优惠码 `kxy80`）；
    - 预算宽裕想多测一个 100GB 节点池：看第 5 的 <a href="https://wep.edgenovaaff.com/#/?code=4wmwcLDL" target="_blank" rel="nofollow sponsored noopener">边缘节点</a>（折前 ¥25/月、100GB，优惠码 `xk808`）。
 3. **继续深入比价或按场景筛选**：不确定自己适合月付还是不限时，可以接着读 [月付、年付与不限时套餐深度对比](/guide/monthly-vs-yearly-vs-lifetime-plans/)；想直接按预算和人群抄作业，可以去 [梯子推荐中心](/recommend/) 或 [品牌数据库](/brands/) 逐家核对详情。

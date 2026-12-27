@@ -93,7 +93,7 @@ sources:
 
 | 综合排名 | 品牌名称 | 折前月付价 | 每月重置流量 | 理论折前每 100GB | 专属优惠码 | 官方注册入口 |
 | --- | --- | --- | --- | --- | --- | --- |
-| **第 1 名** | **光年梯** | ¥18 / 月 | 120GB / 月 | **¥15 / 100GB** | `GNT80` | <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯官网入口</a> |
+| **第 1 名** | **光年梯** | ¥18 / 月 | 120GB / 月 | **¥15 / 100GB** | `GNT80` | <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯官网入口</a> |
 | **第 2 名** | **极连云** | ¥18 / 月 | 100GB / 月 | **¥18 / 100GB** | `JLY888` | <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云官网入口</a> |
 | **第 3 名** | **快狸** | ¥15 / 月 | 50GB / 月 | **¥30 / 100GB** | `kl888` | <a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="nofollow sponsored noopener">快狸官网入口</a> |
 | **第 4 名** | **速界** | ¥15 / 月 | 50GB / 月 | **¥30 / 100GB** | `sujie888` | <a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="nofollow sponsored noopener">速界官网入口</a> |
@@ -179,7 +179,7 @@ sources:
 
 把全站 6 家品牌按月付策略分成三层，思路非常清楚：
 - **第一层：主力试错首选（折前 ¥18 档）**
-  - 先试 <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/120G，结账填优惠码 `GNT80`），全站单位流量成本最低（折前 ¥15/100GB），120GB 足够覆盖绝大多数人的主力日常；
+  - 先试 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/120G，结账填优惠码 `GNT80`），全站单位流量成本最低（折前 ¥15/100GB），120GB 足够覆盖绝大多数人的主力日常；
   - 紧接着可以对比 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（折前 ¥18/100G，优惠码 `JLY888`），同样是 18 元档位，100GB 额度扎实，非常适合拿来和光年梯做不同节点池的晚高峰对照测试。
 - **第二层：低门槛入门与副线备用（折前 ¥15 档）**
   - 如果你只想花最少的钱先跑通 Clash 客户端，或者已经有了主力机场、想配一条便宜的备用线，直接看 <a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="nofollow sponsored noopener">快狸</a>（折前 ¥15/50G，优惠码 `kl888`）、<a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="nofollow sponsored noopener">速界</a>（折前 ¥15/50G，优惠码 `sujie888`）和 <a href="https://everett7623.kosingaff.com/#/?code=4PQnpXx6" target="_blank" rel="nofollow sponsored noopener">可信云</a>（折前 ¥15/60G，优惠码 `kxy80`）。三家折前都在 15 元线，试错心理负担极轻。
@@ -256,20 +256,20 @@ sources:
 ### 方案 2：大众全能单线甜点流（折前 ¥18 / 月）
 - **适合人群**：绝大多数普通上班族、研究生、日常看 1080P YouTube + 查资料 + 用 ChatGPT/Claude、月消耗在 50GB–110GB 的用户。
 - **配置抄作业**：
-  - 首选综合榜单第 1 的 <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/月、120GB 重置流量，折前 ¥15/100GB，结账用优惠码 `GNT80`）；
+  - 首选综合榜单第 1 的 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/月、120GB 重置流量，折前 ¥15/100GB，结账用优惠码 `GNT80`）；
   - 或者选综合榜单第 2 的 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（折前 ¥18/月、100GB 重置流量，折前 ¥18/100GB，结账用优惠码 `JLY888`）。
 - **核心优势**：只比 ¥15 档多花 3 块钱，流量直接翻倍到 100GB–120GB，彻底告别“月底盯着剩余流量发愁”的抠搜体验。
 
 ### 方案 3：程序员 / 远程办公 / 外贸刚需「一主一备」黄金容灾流（折前 ¥33 / 月）
 - **适合人群**：每天靠海外网络吃饭的人——写代码调 AI API、开跨国视频会议、运营跨境电商店铺、赶论文截止日期，绝对不能容忍“关键时刻断网半小时”。
 - **配置抄作业**：
-  - **主力线**：<a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/月、120GB，优惠码 `GNT80`）负责 90% 的日常工作与大流量拉取；
+  - **主力线**：<a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/月、120GB，优惠码 `GNT80`）负责 90% 的日常工作与大流量拉取；
   - **备用线**：<a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="nofollow sponsored noopener">快狸</a>（折前 ¥15/月、50GB，优惠码 `kl888`）或 <a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="nofollow sponsored noopener">速界</a>（折前 ¥15/月、50GB，优惠码 `sujie888`），也可以选 <a href="https://everett7623.kosingaff.com/#/?code=4PQnpXx6" target="_blank" rel="nofollow sponsored noopener">可信云</a>（折前 ¥15/月、60GB，优惠码 `kxy80`）。
 - **为什么这么配极爽**：两家合计折前才 ¥33/月，却同时拿到了 **170GB–180GB 总月流量池 + 双独立服务商容灾**！主力临时波动、或者某个地区 IP 被 AI 站点临时限流时，在 Clash Verge Rev 里点一下切换订阅配置文件，三秒恢复工作状态。而且两家互不依赖，就算其中一家某天连官网都打不开了，另一家还能立刻帮你把新订阅拉回来。
 
 ### 方案 4：双主力大流量弹性流（折前 ¥36 / 月）
 - **适合人群**：电脑、手机、iPad 多设备全天在线，既要高频用 AI/GitHub 又爱晚上刷 1080P/2K 视频，月消耗在 150GB–200GB 之间，同时想要双线冗余的进阶用户。
-- **配置抄作业**：<a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/120G，优惠码 `GNT80`）+ <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（折前 ¥18/100G，优惠码 `JLY888`）。
+- **配置抄作业**：<a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/120G，优惠码 `GNT80`）+ <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（折前 ¥18/100G，优惠码 `JLY888`）。
 - **算账逻辑**：折前总共 ¥36/月，拿到 **220GB/月** 总重置流量（折合每 100GB 仅 ¥16.36），且把风险完全分散在榜单前两名的两家独立品牌上，比单买一家 ¥40/200GB 的高价单线稳健得多。
 
 ### 方案 5：高预算多节点池横向对比流（折前 ¥25–¥43 / 月）
@@ -329,7 +329,7 @@ sources:
 四个人手里拿着同一条订阅链接，只要其中一个人不小心把链接粘进某个来路不明的在线订阅转换网站，或者截图发到群里忘打码，全宿舍的流量就会被陌生人白嫖光；甚至有人用这条订阅去干触发审计规则的违规操作，账号被封，剩下三个规规矩矩查资料的人跟着一起断网。
 
 ### 4. 炸弹四：现在正规独立月付的门槛已经足够低
-退一万步讲，以前机场动辄五六十一个月时，拼车还有点无奈；可放到 2026 年的真实报价里，像 <a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="nofollow sponsored noopener">快狸</a>（折前 ¥15/50G，优惠码 `kl888`）、<a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="nofollow sponsored noopener">速界</a>（折前 ¥15/50G，优惠码 `sujie888`）、<a href="https://everett7623.kosingaff.com/#/?code=4PQnpXx6" target="_blank" rel="nofollow sponsored noopener">可信云</a>（折前 ¥15/60G，优惠码 `kxy80`）折前只要 ¥15，主力档的 <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/120G，优惠码 `GNT80`）和 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（折前 ¥18/100G，优惠码 `JLY888`）也才 ¥18。每个人花十几块钱拥有**完全独立、隐私隔离、流量自己做主**的订阅，绝对比为了省五六块钱去跟人拼车扯皮划算得多。
+退一万步讲，以前机场动辄五六十一个月时，拼车还有点无奈；可放到 2026 年的真实报价里，像 <a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="nofollow sponsored noopener">快狸</a>（折前 ¥15/50G，优惠码 `kl888`）、<a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="nofollow sponsored noopener">速界</a>（折前 ¥15/50G，优惠码 `sujie888`）、<a href="https://everett7623.kosingaff.com/#/?code=4PQnpXx6" target="_blank" rel="nofollow sponsored noopener">可信云</a>（折前 ¥15/60G，优惠码 `kxy80`）折前只要 ¥15，主力档的 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（折前 ¥18/120G，优惠码 `GNT80`）和 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（折前 ¥18/100G，优惠码 `JLY888`）也才 ¥18。每个人花十几块钱拥有**完全独立、隐私隔离、流量自己做主**的订阅，绝对比为了省五六块钱去跟人拼车扯皮划算得多。
 
 ---
 
@@ -349,7 +349,7 @@ sources:
 
 如果你读到这里还有点纠结，直接按这四句话对号入座：
 
-1. **第一次买 Clash 梯子，还没在自家宽带上实测过** → 无脑选**月付**，优先看折前 ¥18/120G 的 <a href="https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（优惠码 `GNT80`）或折前 ¥18/100G 的 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（优惠码 `JLY888`）；
+1. **第一次买 Clash 梯子，还没在自家宽带上实测过** → 无脑选**月付**，优先看折前 ¥18/120G 的 <a href="https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu" target="_blank" rel="nofollow sponsored noopener">光年梯</a>（优惠码 `GNT80`）或折前 ¥18/100G 的 <a href="https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW" target="_blank" rel="nofollow sponsored noopener">极连云</a>（优惠码 `JLY888`）；
 2. **每月真实用量 < 30GB，只想花最少的钱** → 选折前 ¥15 档轻量月付（<a href="https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY" target="_blank" rel="nofollow sponsored noopener">快狸</a> `kl888` / <a href="https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w" target="_blank" rel="nofollow sponsored noopener">速界</a> `sujie888` / <a href="https://everett7623.kosingaff.com/#/?code=4PQnpXx6" target="_blank" rel="nofollow sponsored noopener">可信云</a> `kxy80`），或去 [不限时排行榜](/ranking/lifetime/) 选小额一次性流量包；
 3. **工作/写代码/AI 绝对不能断网** → 坚决上**「一主一备」双月付**（比如光年梯 + 快狸/速界，或光年梯 + 极连云），并且把两家重置日错开 15 天；
 4. **想买季付/年付省点钱** → 必须满足“已经连续月付跑稳 2–3 个月 + 家里宽带稳定 + 手里另有一条备用线”三个前提，否则继续安心月付。

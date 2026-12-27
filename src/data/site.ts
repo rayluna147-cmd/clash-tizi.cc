@@ -11,7 +11,7 @@ export const SITE = {
   ogImage: 'https://clash-tizi.cc/og-cover.svg',
   language: 'zh-CN',
   locale: 'zh_CN',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-27',
   contactEmail: 'contact@clash-tizi.cc',
   editorialTeam: 'Clash 梯子指南编辑部',
   affiliateShortNotice:
